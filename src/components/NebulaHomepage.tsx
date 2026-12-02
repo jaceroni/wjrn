@@ -387,14 +387,14 @@ export default function NebulaHomepage({
           <img src={wjrnLogoLight} alt="WJRN" className="h-5 md:h-6 w-auto object-contain" />
           <span className="hidden sm:flex items-center gap-3">
             <span className="w-px h-3.5 bg-white/20" />
-            <span className="text-[10px] md:text-[11px] font-mono uppercase tracking-[0.2em] text-[#d7b158]">
+            <span className="text-[10px] md:text-[11px] font-label uppercase tracking-[0.12em] text-[#d7b158]">
               Online Radio Network
             </span>
           </span>
         </a>
 
         {/* Center Nav */}
-        <nav className="hidden md:flex items-center gap-5 text-[11px] font-mono uppercase tracking-[0.2em]">
+        <nav className="hidden md:flex items-center gap-5 text-[11px] font-label uppercase tracking-[0.12em]">
           <a
             href="/"
             onClick={(e) => {
@@ -509,15 +509,15 @@ export default function NebulaHomepage({
             />
           </div>
           <div className="order-1 md:order-2 md:col-span-7 flex flex-col gap-5 text-center md:text-left items-center md:items-start">
-            <h2 className="uppercase text-[32px] sm:text-4xl md:text-5xl lg:text-[56px] font-extrabold leading-[1.05] font-display">
+            <h2 className="text-[32px] sm:text-4xl md:text-5xl lg:text-[56px] leading-[1.05] font-display">
               <span className="text-[#f3ede2] block">Built for the Music.</span>
               <span className="text-[#d7b158] block">Not the Market.</span>
             </h2>
             <div className="flex flex-col gap-4 max-w-2xl">
-              <p className="text-[#f3ede2]/80 text-sm md:text-base font-mono leading-relaxed">
+              <p className="text-[#f3ede2]/80 text-sm md:text-base font-body leading-relaxed">
                 There was a time in radio when the program director's taste was the filter. And if you tuned in any night of the week, you felt it. That era didn't end because the music was wack. It ended because labels got greedy. WJRN was built to fix that.
               </p>
-              <p className="text-[#f3ede2]/80 text-sm md:text-base font-mono leading-relaxed">
+              <p className="text-[#f3ede2]/80 text-sm md:text-base font-body leading-relaxed">
                 Three shows every week, curated by one program director: Classic Rock, Grownfolk R&B, and Hip-Hop. Each mixed live, full of personality, and rooted in the tradition that connects them all. Commercial free. Label influence free. And broadcasting 24/7.
               </p>
             </div>
@@ -638,10 +638,10 @@ export default function NebulaHomepage({
                     className="absolute z-[3] flex flex-col items-center justify-center text-center"
                     style={{ top: TITLE_ZONE.top, bottom: TITLE_ZONE.bottom, left: TITLE_ZONE.left, right: TITLE_ZONE.right }}
                   >
-                    <h4 className="text-lg sm:text-xl font-bold tracking-normal text-[#f3ede2] uppercase leading-tight font-display">
+                    <h4 className="text-lg sm:text-xl tracking-normal text-[#f3ede2] leading-tight font-display">
                       {station.name}
                     </h4>
-                    <span className={`mt-1.5 text-[9.5px] font-mono uppercase tracking-[0.18em] block leading-snug font-bold ${textColorClass}`}>
+                    <span className={`mt-1.5 text-[9.5px] font-label uppercase tracking-[0.1em] block leading-snug ${textColorClass}`}>
                       {station.genre.replace(/,/g, " •")}
                     </span>
                   </div>
@@ -662,7 +662,7 @@ export default function NebulaHomepage({
 
                       {/* Compact Now Playing visual header inside the box */}
                       <div className="flex items-center gap-3 border-b border-white/5 pb-1 w-full">
-                        <span className={`text-[8px] font-mono uppercase tracking-[0.2em] font-extrabold shrink-0 ${textColorClass}`}>
+                        <span className={`text-[8px] font-label uppercase tracking-[0.12em] shrink-0 ${textColorClass}`}>
                           Now Playing
                         </span>
                         <StationCardVisualizer
@@ -728,7 +728,7 @@ export default function NebulaHomepage({
                     {/* METRICS & LISTENER TELEMETRY WITH RELOCATED BADGES */}
                     <div className="mt-3 flex items-center justify-between text-[10px] font-mono text-neutral-500 uppercase tracking-widest font-semibold">
                       {/* Bottom Left: ON THE AIR component */}
-                      <span className="text-[9px] uppercase font-mono tracking-[0.2em] font-extrabold flex items-center gap-1.5">
+                      <span className="text-[9px] uppercase font-label tracking-[0.12em] flex items-center gap-1.5">
                         {isOnline ? (
                           <>
                             <span className="relative flex h-1.5 w-1.5 shrink-0">
@@ -761,7 +761,7 @@ export default function NebulaHomepage({
                         e.preventDefault();
                         navigate(`/${STATION_SLUGS[station.id]}`);
                       }}
-                      className={`group/lm mt-2 w-full pt-[14px] pb-[14px] px-4 text-[10px] font-mono font-semibold uppercase tracking-[0.2em] flex items-center justify-center cursor-pointer transition-[text-shadow] duration-300 group-hover/lm:[text-shadow:0_0_8px_rgba(0,0,0,0.9),0_0_2px_rgba(0,0,0,0.9)] ${textColorClass}`}
+                      className={`group/lm mt-2 w-full pt-[14px] pb-[14px] px-4 text-[10px] font-label uppercase tracking-[0.12em] flex items-center justify-center cursor-pointer transition-[text-shadow] duration-300 group-hover/lm:[text-shadow:0_0_8px_rgba(0,0,0,0.9),0_0_2px_rgba(0,0,0,0.9)] ${textColorClass}`}
                       style={{
                         backgroundImage: `url(${LEARN_MORE_BUTTON_ARTWORKS[station.id] ?? homePlayerButtonTrg})`,
                         backgroundSize: "100% 100%",
@@ -792,7 +792,7 @@ export default function NebulaHomepage({
 
       {/* 7. Beautiful Minimal Footer */}
       <div>
-        <footer className="relative z-10 w-full max-w-7xl mx-auto border-t border-white/5 pt-5 flex flex-col md:flex-row items-center justify-between text-[10px] font-mono text-[#f3ede2]/60 uppercase tracking-widest gap-4">
+        <footer className="relative z-10 w-full max-w-7xl mx-auto border-t border-white/5 pt-5 flex flex-col md:flex-row items-center justify-between text-[10px] font-label text-[#f3ede2]/60 uppercase tracking-[0.1em] gap-4">
           <div className="flex flex-col items-center md:items-start gap-1 text-center md:text-left">
             <span>For Promotional Use Only</span>
             <span>All Music Is The Property Of Its Respective Owners</span>

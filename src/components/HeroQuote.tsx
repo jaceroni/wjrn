@@ -189,7 +189,7 @@ export default function HeroQuote() {
         }`}
         style={{ opacity: visible ? 1 : 0, transitionDuration: `${FADE_MS}ms` }}
       >
-        <p className="text-[48px] sm:text-5xl md:text-6xl lg:text-[72px] font-extrabold leading-[1] tracking-normal uppercase select-none font-display">
+        <p className="text-[48px] sm:text-5xl md:text-6xl lg:text-[72px] leading-[1] tracking-normal select-none font-display">
           <span className="text-[#d7b158]">&#8220;</span>
           <span className="text-[#f3ede2]">{entry.quote}</span>
           <span className="text-[#d7b158]">&#8221;</span>

@@ -289,7 +289,7 @@ export default function TwitchSchedule({ twitchChannel, scheduledDaysText }: Twi
               </div>
             )}
             {isLiveActive && (
-              <div className="absolute top-1.5 right-1.5 flex items-center gap-1 px-2 py-0.5 bg-red-600/90 backdrop-blur-sm text-[#f3ede2] font-mono text-[8px] font-bold tracking-wider uppercase rounded-full shadow-lg select-none pointer-events-auto">
+              <div className="absolute top-1.5 right-1.5 flex items-center gap-1 px-2 py-0.5 bg-red-600/90 backdrop-blur-sm text-[#f3ede2] font-label text-[8px] tracking-[0.08em] uppercase rounded-full shadow-lg select-none pointer-events-auto">
                 <span className="h-1 w-1 rounded-full bg-white animate-ping"></span>
                 <span className="h-1 w-1 rounded-full bg-white absolute"></span>
                 <span>LIVE NOW</span>
@@ -304,7 +304,7 @@ export default function TwitchSchedule({ twitchChannel, scheduledDaysText }: Twi
           >
             <div className="flex items-end gap-2 mb-1.5">
               <Tv className="w-5 h-5 text-purple-500 animate-pulse shrink-0 mb-0.5" />
-              <h3 className="font-display font-bold text-sm text-[#f3ede2] uppercase tracking-normal leading-tight">
+              <h3 className="font-display text-sm text-[#f3ede2] tracking-normal leading-tight">
                 WATCH, LISTEN, & CHAT LIVE!
               </h3>
             </div>
@@ -346,7 +346,7 @@ export default function TwitchSchedule({ twitchChannel, scheduledDaysText }: Twi
             href="https://www.twitch.tv/jacewonmusic"
             target="_blank"
             rel="noopener noreferrer"
-            className="group/chat w-full pt-[18px] pb-[18px] px-4 text-[#f3ede2] text-[11px] font-mono font-extrabold uppercase tracking-[0.2em] flex items-center justify-center cursor-pointer transition-[text-shadow] duration-300 group-hover/chat:[text-shadow:0_0_8px_rgba(0,0,0,0.9),0_0_2px_rgba(0,0,0,0.9)]"
+            className="group/chat w-full pt-[18px] pb-[18px] px-4 text-[#f3ede2] text-[11px] font-label uppercase tracking-[0.12em] flex items-center justify-center cursor-pointer transition-[text-shadow] duration-300 group-hover/chat:[text-shadow:0_0_8px_rgba(0,0,0,0.9),0_0_2px_rgba(0,0,0,0.9)]"
             style={{
               backgroundImage: `url(${twitchJoinButtonBg})`,
               backgroundSize: "100% 100%",
@@ -398,7 +398,7 @@ export default function TwitchSchedule({ twitchChannel, scheduledDaysText }: Twi
             </div>
           )}
           {isLiveActive && (
-            <div className="absolute top-2 right-2 flex items-center gap-1.5 px-2.5 py-1 bg-red-600/90 hover:bg-red-600 backdrop-blur-sm text-[#f3ede2] font-mono text-[10px] font-bold tracking-wider uppercase rounded-full shadow-lg transition-colors cursor-pointer select-none pointer-events-auto">
+            <div className="absolute top-2 right-2 flex items-center gap-1.5 px-2.5 py-1 bg-red-600/90 hover:bg-red-600 backdrop-blur-sm text-[#f3ede2] font-label text-[10px] tracking-[0.08em] uppercase rounded-full shadow-lg transition-colors cursor-pointer select-none pointer-events-auto">
               <span className="h-1.5 w-1.5 rounded-full bg-white animate-ping"></span>
               <span className="h-1.5 w-1.5 rounded-full bg-white absolute"></span>
               <span>LIVE NOW</span>
@@ -414,7 +414,7 @@ export default function TwitchSchedule({ twitchChannel, scheduledDaysText }: Twi
           <div>
             <div className="flex items-end gap-2 xl:gap-3 mb-1.5 xl:mb-3">
               <Tv className="w-5 h-5 xl:w-8 xl:h-8 text-purple-500 animate-pulse shrink-0 mb-0.5" />
-              <h3 className="font-display font-bold text-sm xl:text-2xl text-[#f3ede2] uppercase tracking-normal leading-tight xl:leading-none">
+              <h3 className="font-display text-sm xl:text-2xl text-[#f3ede2] tracking-normal leading-tight xl:leading-none">
                 WATCH, LISTEN, & CHAT LIVE!
               </h3>
             </div>
@@ -424,7 +424,7 @@ export default function TwitchSchedule({ twitchChannel, scheduledDaysText }: Twi
 
             <div className="flex items-center gap-2 mb-1 xl:mb-3.5">
               <Calendar className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-purple-500" />
-              <span className="text-[10px] xl:text-xs font-mono uppercase text-[#f3ede2] tracking-widest font-semibold">WEEKLY LIVE BROADCAST SCHEDULE</span>
+              <span className="text-[10px] xl:text-xs font-label uppercase text-[#f3ede2] tracking-[0.1em] ">WEEKLY LIVE BROADCAST SCHEDULE</span>
             </div>
 
             <div className="space-y-1 xl:space-y-3">
@@ -467,7 +467,7 @@ export default function TwitchSchedule({ twitchChannel, scheduledDaysText }: Twi
             href="https://www.twitch.tv/jacewonmusic"
             target="_blank"
             rel="noopener noreferrer"
-            className="group/chat w-full pt-[18px] pb-[18px] px-4 text-[#f3ede2] text-[11px] font-mono font-extrabold uppercase tracking-[0.2em] flex items-center justify-center cursor-pointer transition-[text-shadow] duration-300 group-hover/chat:[text-shadow:0_0_8px_rgba(0,0,0,0.9),0_0_2px_rgba(0,0,0,0.9)]"
+            className="group/chat w-full pt-[18px] pb-[18px] px-4 text-[#f3ede2] text-[11px] font-label uppercase tracking-[0.12em] flex items-center justify-center cursor-pointer transition-[text-shadow] duration-300 group-hover/chat:[text-shadow:0_0_8px_rgba(0,0,0,0.9),0_0_2px_rgba(0,0,0,0.9)]"
             style={{
               backgroundImage: `url(${twitchJoinButtonBg})`,
               backgroundSize: "100% 100%",

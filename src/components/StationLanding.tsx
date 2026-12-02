@@ -409,7 +409,7 @@ export default function StationLanding({ stationId }: StationLandingProps) {
 
   return (
     <div
-      className="relative min-h-screen w-full text-[#f3ede2] flex flex-col overflow-hidden font-mono pt-[19px] md:pt-6 lg:pt-8 pb-6 md:pb-10 lg:pb-14 px-6 md:px-10 lg:px-14"
+      className="relative min-h-screen w-full text-[#f3ede2] flex flex-col overflow-hidden font-label pt-[19px] md:pt-6 lg:pt-8 pb-6 md:pb-10 lg:pb-14 px-6 md:px-10 lg:px-14"
       style={{ background: config.meshGradient }}
     >
       {/* Shared lava lamp keyframes + logo hover CSS live in index.css */}
@@ -470,13 +470,13 @@ export default function StationLanding({ stationId }: StationLandingProps) {
           <img src={wjrnLogoLight} alt="WJRN" className="h-5 md:h-6 w-auto object-contain" />
           <span className="hidden sm:flex items-center gap-3">
             <span className="w-px h-3.5 bg-white/20" />
-            <span className="text-[10px] md:text-[11px] font-mono uppercase tracking-[0.2em] text-[var(--nav-accent)]">
+            <span className="text-[10px] md:text-[11px] font-label uppercase tracking-[0.12em] text-[var(--nav-accent)]">
               Online Radio Network
             </span>
           </span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-5 text-[11px] font-mono uppercase tracking-[0.2em]">
+        <nav className="hidden md:flex items-center gap-5 text-[11px] font-label uppercase tracking-[0.12em]">
           <a
             href="/"
             onClick={(e: React.MouseEvent) => {
@@ -561,18 +561,18 @@ export default function StationLanding({ stationId }: StationLandingProps) {
           {/* Eyebrow & Station Title */}
           <div className="flex flex-col gap-3">
             <div className="flex items-center justify-center lg:justify-start">
-              <span className={`text-[10px] uppercase font-mono tracking-[0.25em] font-bold ${config.textColorClass}`}>
+              <span className={`text-[10px] uppercase font-label tracking-[0.14em] ${config.textColorClass}`}>
                 {config.genres.join(" • ")}
               </span>
             </div>
             <h2
-              className="text-[48px] sm:text-5xl md:text-6xl lg:text-[72px] font-extrabold leading-[1] tracking-normal text-[#f3ede2] uppercase select-none font-display text-center lg:text-left">
+              className="text-[48px] sm:text-5xl md:text-6xl lg:text-[72px] leading-[1] tracking-normal text-[#f3ede2] select-none font-display text-center lg:text-left">
               {config.name}
             </h2>
           </div>
 
           {/* Description Paragraph */}
-          <p className="text-sm text-neutral-400 font-mono leading-relaxed max-w-xl pl-6 border-l border-white/20">
+          <p className="text-sm text-neutral-400 font-body leading-relaxed max-w-xl pl-6 border-l border-white/20">
             {config.description}
           </p>
 
@@ -591,11 +591,11 @@ export default function StationLanding({ stationId }: StationLandingProps) {
                 className="bg-white/[0.03] border border-white/5 rounded-xl p-4 flex flex-col gap-2"
               >
                 <span
-                  className={`text-[10px] font-mono uppercase tracking-[0.22em] font-bold ${config.textColorClass}`}
+                  className={`text-[10px] font-label uppercase tracking-[0.12em] ${config.textColorClass}`}
                 >
                   {label}
                 </span>
-                <span className="text-xs text-[#f3ede2]/80 font-mono leading-tight">
+                <span className="text-xs text-[#f3ede2]/80 font-body leading-tight">
                   {value}
                 </span>
               </div>
@@ -621,7 +621,7 @@ export default function StationLanding({ stationId }: StationLandingProps) {
               {/* Card top row: ON THE AIR badge + listener count */}
               <div className="flex items-center justify-between">
                 {isLive ? (
-                  <span className="flex items-center gap-2 text-[9px] font-mono uppercase tracking-[0.2em] font-bold text-[#f3ede2]/80">
+                  <span className="flex items-center gap-2 text-[9px] font-label uppercase tracking-[0.12em] text-[#f3ede2]/80">
                     <span className="relative flex h-2 w-2 shrink-0">
                       <span
                         className={`animate-ping absolute inline-flex h-full w-full rounded-full ${config.pulseClass} opacity-75`}
@@ -633,7 +633,7 @@ export default function StationLanding({ stationId }: StationLandingProps) {
                     ON THE AIR
                   </span>
                 ) : (
-                  <span className="flex items-center gap-2 text-[9px] font-mono uppercase tracking-[0.2em] font-bold text-neutral-500">
+                  <span className="flex items-center gap-2 text-[9px] font-label uppercase tracking-[0.12em] text-neutral-500">
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-neutral-600" />
                     OFFLINE
                   </span>
@@ -660,7 +660,7 @@ export default function StationLanding({ stationId }: StationLandingProps) {
 
               {/* NOW PLAYING label + track info */}
               <div className="flex flex-col gap-2">
-                <span className={`text-[8px] font-mono uppercase tracking-[0.28em] font-bold ${config.textColorClass}`}>
+                <span className={`text-[8px] font-label uppercase tracking-[0.14em] ${config.textColorClass}`}>
                   {isThisStationOnDemand ? "ON DEMAND" : "NOW PLAYING"}
                 </span>
                 {(() => {
@@ -669,12 +669,12 @@ export default function StationLanding({ stationId }: StationLandingProps) {
                     : contextMeta.trackTitle;
                   return title.length > 22 ? (
                     <div className="overflow-hidden mask-marquee w-full">
-                      <p className="animate-marquee font-bold text-base sm:text-lg leading-tight uppercase tracking-wide whitespace-nowrap" style={{ animationDuration: "18s" }}>
+                      <p className="font-mono animate-marquee font-bold text-base sm:text-lg leading-tight uppercase tracking-wide whitespace-nowrap" style={{ animationDuration: "18s" }}>
                         {title}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{title}
                       </p>
                     </div>
                   ) : (
-                    <p className="text-[#f3ede2] font-bold text-base sm:text-lg leading-tight uppercase tracking-wide">
+                    <p className="font-mono text-[#f3ede2] font-bold text-base sm:text-lg leading-tight uppercase tracking-wide">
                       {title}
                     </p>
                   );
@@ -693,7 +693,7 @@ export default function StationLanding({ stationId }: StationLandingProps) {
                   <button onClick={seekToStart} title="Start from beginning" className={`w-9 h-9 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/10 transition-all ${config.textColorClass}`}>
                     <RotateCcw className="w-3.5 h-3.5" />
                   </button>
-                  <button onClick={seekBackward} title="Back 15 seconds" className="w-9 h-9 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/10 transition-all text-[#f3ede2]/70 hover:text-[#f3ede2] text-[10px] font-mono font-black">
+                  <button onClick={seekBackward} title="Back 15 seconds" className="w-9 h-9 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/10 transition-all text-[#f3ede2]/70 hover:text-[#f3ede2] text-[10px] font-label ">
                     -15
                   </button>
                   <button
@@ -708,7 +708,7 @@ export default function StationLanding({ stationId }: StationLandingProps) {
                       <Play className="w-4 h-4 fill-current translate-x-0.5" />
                     )}
                   </button>
-                  <button onClick={seekForward} title="Forward 15 seconds" className="w-9 h-9 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/10 transition-all text-[#f3ede2]/70 hover:text-[#f3ede2] text-[10px] font-mono font-black">
+                  <button onClick={seekForward} title="Forward 15 seconds" className="w-9 h-9 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/10 transition-all text-[#f3ede2]/70 hover:text-[#f3ede2] text-[10px] font-label ">
                     +15
                   </button>
                   <button onClick={() => toggleStation(stationId)} title="Stop on-demand" className="w-9 h-9 flex items-center justify-center rounded-full bg-white/5 hover:bg-white/10 transition-all text-[#f3ede2]/40 hover:text-[#f3ede2]">
@@ -741,7 +741,7 @@ export default function StationLanding({ stationId }: StationLandingProps) {
               {!isThisStationOnDemand && (
                 <button
                   onClick={() => toggleStation(stationId)}
-                  className="group w-full pt-[21px] pb-[21px] text-[10px] font-mono font-extrabold uppercase tracking-[0.25em] text-black active:scale-[0.98] flex items-center justify-center cursor-pointer"
+                  className="group w-full pt-[21px] pb-[21px] text-[10px] font-label uppercase tracking-[0.14em] text-black active:scale-[0.98] flex items-center justify-center cursor-pointer"
                   style={{
                     backgroundImage: `url(${config.listenButtonBg})`,
                     backgroundSize: "100% 100%",
@@ -781,15 +781,15 @@ export default function StationLanding({ stationId }: StationLandingProps) {
         {/* Section header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div className="flex flex-col gap-2">
-            <span className={`text-[9px] font-mono uppercase tracking-[0.28em] font-bold ${config.textColorClass}`}>
+            <span className={`text-[9px] font-label uppercase tracking-[0.14em] ${config.textColorClass}`}>
               ON DEMAND
             </span>
-            <h2 className="text-[26px] leading-tight sm:text-2xl sm:leading-snug font-extrabold uppercase text-[#f3ede2] tracking-tight font-display">
+            <h2 className="text-[26px] leading-tight sm:text-2xl sm:leading-snug text-[#f3ede2] tracking-tight font-display">
               {config.demandLabel}
             </h2>
           </div>
           {!episodesLoading && !episodesError && (
-            <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#f3ede2]/30">
+            <span className="text-[10px] font-label uppercase tracking-[0.12em] text-[#f3ede2]/30">
               {episodes.length} {episodes.length === 1 ? "EPISODE" : "EPISODES"} AVAILABLE
             </span>
           )}
@@ -806,14 +806,14 @@ export default function StationLanding({ stationId }: StationLandingProps) {
 
         {/* Error state */}
         {episodesError && !episodesLoading && (
-          <p className="text-[#f3ede2]/30 text-[11px] font-mono uppercase tracking-widest py-8 text-center">
+          <p className="text-[#f3ede2]/30 text-[11px] font-label uppercase tracking-[0.1em] py-8 text-center">
             Could not load episodes — check back soon.
           </p>
         )}
 
         {/* Empty state */}
         {!episodesLoading && !episodesError && episodes.length === 0 && (
-          <p className="text-[#f3ede2]/30 text-[11px] font-mono uppercase tracking-widest py-8 text-center">
+          <p className="text-[#f3ede2]/30 text-[11px] font-label uppercase tracking-[0.1em] py-8 text-center">
             No episodes available yet.
           </p>
         )}
@@ -840,22 +840,22 @@ export default function StationLanding({ stationId }: StationLandingProps) {
                       />
                     </div>
                     <div className="flex flex-col gap-1.5 min-w-0 flex-1">
-                      <p className="text-[#f3ede2] text-sm font-bold uppercase tracking-wide leading-tight line-clamp-2 font-display">
+                      <p className="text-[#f3ede2] text-sm tracking-wide leading-tight line-clamp-2 font-display">
                         {ep.title}
                       </p>
                       {ep.description && (
-                        <p className="text-neutral-500 text-[10px] font-mono leading-snug line-clamp-2">
+                        <p className="text-neutral-500 text-[10px] font-body leading-snug line-clamp-2">
                           {ep.description}
                         </p>
                       )}
                       <div className="flex items-center gap-3 mt-auto pt-1">
                         {ep.duration && (
-                          <span className={`text-[8px] font-mono uppercase tracking-[0.18em] font-bold ${config.textColorClass}`}>
+                          <span className={`text-[8px] font-label uppercase tracking-[0.1em] ${config.textColorClass}`}>
                             {ep.duration}
                           </span>
                         )}
                         {ep.created_at > 0 && (
-                          <span className="text-[8px] font-mono uppercase tracking-[0.18em] text-[#f3ede2]/25">
+                          <span className="text-[8px] font-label uppercase tracking-[0.1em] text-[#f3ede2]/25">
                             {formatDate(ep.created_at)}
                           </span>
                         )}
@@ -871,7 +871,7 @@ export default function StationLanding({ stationId }: StationLandingProps) {
               <div className="flex justify-center mt-6">
                 <button
                   onClick={() => setVisibleCount(v => v + EPISODES_PER_PAGE)}
-                  className={`px-8 py-3 rounded-xl border text-[9px] font-mono font-extrabold uppercase tracking-[0.2em] transition-all duration-300 ${config.textColorClass} border-current opacity-50 hover:opacity-100 hover:bg-white/5`}
+                  className={`px-8 py-3 rounded-xl border text-[9px] font-label uppercase tracking-[0.12em] transition-all duration-300 ${config.textColorClass} border-current opacity-50 hover:opacity-100 hover:bg-white/5`}
                 >
                   Load More Episodes
                 </button>
@@ -889,7 +889,7 @@ export default function StationLanding({ stationId }: StationLandingProps) {
       {/* ------------------------------------------------------------------ */}
       {/* Footer                                                              */}
       {/* ------------------------------------------------------------------ */}
-      <footer className="relative z-10 w-full max-w-7xl mx-auto border-t border-white/5 pt-5 mt-8 flex flex-col md:flex-row items-center justify-between text-[10px] font-mono text-[#f3ede2]/60 uppercase tracking-widest gap-4">
+      <footer className="relative z-10 w-full max-w-7xl mx-auto border-t border-white/5 pt-5 mt-8 flex flex-col md:flex-row items-center justify-between text-[10px] font-label text-[#f3ede2]/60 uppercase tracking-[0.1em] gap-4">
         <div className="flex flex-col items-center md:items-start gap-1 text-center md:text-left">
           <span>For Promotional Use Only</span>
           <span>All Music Is The Property Of Its Respective Owners</span>

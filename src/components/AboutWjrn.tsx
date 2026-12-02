@@ -176,13 +176,13 @@ export default function AboutWjrn({ STATIONS }: AboutWjrnProps) {
           <img src={wjrnLogoLight} alt="WJRN" className="h-5 md:h-6 w-auto object-contain" />
           <span className="hidden sm:flex items-center gap-3">
             <span className="w-px h-3.5 bg-white/20" />
-            <span className="text-[10px] md:text-[11px] font-mono uppercase tracking-[0.2em] text-[#d7b158]">
+            <span className="text-[10px] md:text-[11px] font-label uppercase tracking-[0.12em] text-[#d7b158]">
               Online Radio Network
             </span>
           </span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-5 text-[11px] font-mono uppercase tracking-[0.2em]">
+        <nav className="hidden md:flex items-center gap-5 text-[11px] font-label uppercase tracking-[0.12em]">
           <a href="/" onClick={go("/")} className="text-[#f3ede2]/80 hover:text-[#d7b158] transition-colors">
             Home
           </a>
@@ -234,11 +234,11 @@ export default function AboutWjrn({ STATIONS }: AboutWjrnProps) {
 
       {/* Hero */}
       <section className="relative z-10 w-full max-w-5xl mx-auto text-center flex flex-col items-center -mt-[31px] md:mt-0">
-        <span className="text-[10px] uppercase font-mono tracking-[0.25em] text-[#d7b158] mb-3">WJRN California USA</span>
-        <h1 className="max-w-[12.2em] text-[36px] sm:text-5xl md:text-6xl font-extrabold leading-[0.95] tracking-normal text-[#f3ede2] uppercase select-none font-display">
+        <span className="text-[10px] uppercase font-label tracking-[0.14em] text-[#d7b158] mb-3">WJRN California USA</span>
+        <h1 className="max-w-[12.2em] text-[36px] sm:text-5xl md:text-6xl leading-[0.95] tracking-normal text-[#f3ede2] select-none font-display">
           The People Behind The Signal
         </h1>
-        <p className="text-xs md:text-sm lg:text-base text-neutral-400 leading-relaxed font-light font-mono mt-6 max-w-2xl">
+        <p className="text-xs md:text-sm lg:text-base text-neutral-400 leading-relaxed font-light font-body mt-6 max-w-2xl">
           WJRN is an independent, 24/7 broadcast network built and run out of California. No algorithm, no
           label commitments, just a series of shows that are mixed live in front of a studio audience and
           kept in rotation around the clock. Here's the crew that's keeping it fresh...
@@ -295,14 +295,14 @@ export default function AboutWjrn({ STATIONS }: AboutWjrnProps) {
               </div>
               <div className="pt-8 pb-7 px-7 rounded-3xl border border-[#d7b158]/15 bg-gradient-to-b from-[#0a0706] to-[#040303] backdrop-blur-xl transition-all duration-500 flex flex-col items-center text-center gap-5">
                 <div className="space-y-1.5">
-                  <h4 className="text-lg font-bold tracking-normal text-[#f3ede2] uppercase leading-tight font-display">
+                  <h4 className="text-lg tracking-normal text-[#f3ede2] leading-tight font-display">
                     {member.name}
                   </h4>
-                  <span className="text-[9.5px] font-mono uppercase tracking-[0.22em] block leading-snug font-bold text-[#d7b158]">
+                  <span className="text-[9.5px] font-label uppercase tracking-[0.12em] block leading-snug text-[#d7b158]">
                     {member.role}
                   </span>
                 </div>
-                <p className="text-xs text-neutral-400 leading-relaxed font-mono">
+                <p className="text-xs text-neutral-400 leading-relaxed font-body">
                   {member.bio}
                 </p>
               </div>
@@ -314,7 +314,7 @@ export default function AboutWjrn({ STATIONS }: AboutWjrnProps) {
 
       {/* Footer */}
       <div>
-        <footer className="relative z-10 w-full max-w-7xl mx-auto border-t border-white/5 pt-5 flex flex-col md:flex-row items-center justify-between text-[10px] font-mono text-[#f3ede2]/60 uppercase tracking-widest gap-4">
+        <footer className="relative z-10 w-full max-w-7xl mx-auto border-t border-white/5 pt-5 flex flex-col md:flex-row items-center justify-between text-[10px] font-label text-[#f3ede2]/60 uppercase tracking-[0.1em] gap-4">
           <div className="flex flex-col items-center md:items-start gap-1 text-center md:text-left">
             <span>For Promotional Use Only</span>
             <span>All Music Is The Property Of Its Respective Owners</span>

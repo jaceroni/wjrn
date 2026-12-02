@@ -62,7 +62,7 @@ export default function MobileNavOverlay({ STATIONS }: Props) {
       </div>
 
       <nav
-        className="flex-1 flex flex-col items-center justify-center gap-8 text-center font-mono uppercase tracking-[0.2em]"
+        className="flex-1 flex flex-col items-center justify-center gap-8 text-center font-label uppercase tracking-[0.12em]"
         onClick={(e) => e.stopPropagation()}
       >
         <a
