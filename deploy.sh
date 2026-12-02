@@ -23,6 +23,9 @@ echo "=== Syncing player assets to public player folder ==="
 if [ -f "src/assets/images/wjrn-receiver-front-ko.png" ]; then
   cp src/assets/images/wjrn-receiver-front-ko.png public/player/wjrn-receiver-front-ko.png
 fi
+if [ -f "src/assets/images/wjrn-receiver-front-ko-live.png" ]; then
+  cp src/assets/images/wjrn-receiver-front-ko-live.png public/player/wjrn-receiver-front-ko-live.png
+fi
 if [ -f "src/assets/images/wjrn-player-backdrop.jpg" ]; then
   cp src/assets/images/wjrn-player-backdrop.jpg public/player/wjrn-player-backdrop.jpg
 fi

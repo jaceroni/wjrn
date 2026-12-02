@@ -129,6 +129,12 @@ sub onLiveStatusChange()
     print "WJRN live status changed: "; m.liveOn
 
     if m.liveOn
+        m.top.findNode("faceplate").uri = "pkg:/images/wjrn-roku-receiver-front-ko-live.png"
+    else
+        m.top.findNode("faceplate").uri = "pkg:/images/wjrn-roku-receiver-front-ko.png"
+    end if
+
+    if m.liveOn
         if m.activeStationIndex = m.liveIndex then return
         m.returnIndex = m.activeStationIndex
         target = m.liveIndex

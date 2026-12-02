@@ -105,6 +105,7 @@ html, body {
   <div id="scene">
     <div id="player">
       <img id="faceplate" src="./wjrn-receiver-front-ko.png" alt="">
+      <img src="./wjrn-receiver-front-ko-live.png" alt="" style="display:none"><!-- preload the on-air faceplate -->
       <div id="art-container">
         <img id="art-a" alt="">
         <img id="art-b" alt="">
@@ -901,6 +902,9 @@ function pollLive() {
     .then(function(r) { return r.json(); })
     .then(function(d) {
       liveOn = !!d.live;
+      var fp = document.getElementById('faceplate');
+      var want = liveOn ? './wjrn-receiver-front-ko-live.png' : './wjrn-receiver-front-ko.png';
+      if (fp.getAttribute('src') !== want) fp.src = want;
       if (liveOn) { enterLive(); } else { leaveLive(); }
     })
     .catch(function() {}); // keep the last known state on a network blip
