@@ -152,7 +152,7 @@ const STATION_CONFIGS: { [key: string]: StationConfig } = {
     name: "BRIDGE CITY HANG SUITE",
     genres: ["GROWNFOLK R&B", "SOUL", "ELECTRONICA"],
     description:
-      "The city is wet, the neon is pink, and somebody just poured you something dark. This is the hour when the grown folks take over — slow burns that smolder, steppers that move hips, songs that say the things people only say after midnight. The chat flirts, the lights stay low, and nobody here is in a hurry to go home. Don't forget to bring your towels. 🩷 Live every Wednesday at 7 PM Pacific.",
+      "The city is wet, hot, and pink — somebody just sparked incense and poured you something dark. This is where the grownfolk pull up. Slow burns you forgot about and them grooves that still move you. A little flirting never hurt, right? Keep the lights low. Ain't nobody in a hurry to leave. Hope you brought your towels. 🩷 Live every Wednesday at 7 PM Pacific.",
     sensory: {
       soundsLike: "A Panther in Heat",
       smellsLike: "Nag Champa & Cognac",
