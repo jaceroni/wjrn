@@ -492,7 +492,10 @@ export default function NebulaHomepage({
           station cards. Image sits below the text column on mobile (order-2), to the left
           of it on desktop (order-1) — plain grid-order swap, no separate mobile JSX tree
           needed since the layout itself is simple enough not to warrant one. */}
-      <section className="relative z-10 w-full max-w-7xl mx-auto">
+      {/* my-[5px]: +5px clear space above and below this section (2026-12-22). The crate is +10%
+          (max-h 420→462; md+ may also overrun its column by up to 10% into the grid gap, so it
+          still grows where the column width, not the height, was the limit). */}
+      <section className="relative z-10 w-full max-w-7xl mx-auto my-[5px]">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 items-center">
           <div className="order-2 md:order-1 md:col-span-5 flex justify-center md:justify-start">
             <img
@@ -504,7 +507,7 @@ export default function NebulaHomepage({
               role="button"
               tabIndex={0}
               style={{ transition: "transform 150ms ease-out", transform: crateTransform }}
-              className={`w-auto h-auto max-w-full max-h-[380px] sm:max-h-[420px] select-none drop-shadow-[0_20px_40px_rgba(0,0,0,0.45)] ${
+              className={`w-auto h-auto max-w-full md:max-w-[110%] max-h-[380px] sm:max-h-[462px] select-none drop-shadow-[0_20px_40px_rgba(0,0,0,0.45)] ${
                 isCrateDragging ? "cursor-grabbing" : "cursor-grab"
               }`}
             />
