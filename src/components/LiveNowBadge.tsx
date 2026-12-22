@@ -60,7 +60,7 @@ export default function LiveNowBadge() {
     return () => { clearTimeout(timer); observer?.disconnect(); };
   }, [isChannelLive, onTargetPage, targetId, path]);
 
-  if (!isChannelLive || dismissed || targetInView) return null;
+  if (!isChannelLive || dismissed || targetInView || path.startsWith("/live")) return null;
 
   // Clicking the badge always stops whatever's playing (station or on-demand) — the
   // viewer is switching to the broadcast. Desktop opens the standalone /live-stream/

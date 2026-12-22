@@ -5,7 +5,7 @@ import { usePlayer } from "../context/PlayerContext";
 import { Station } from "../types";
 import wjrnLogoLight from "../assets/images/wjrn-logo-light.svg";
 
-// Shared across the homepage, station landing pages, and About page — mounted
+// Shared across the homepage, station landing pages, and the other pages — mounted
 // once in App.tsx (alongside MiniPlayer) rather than duplicated per-header, so
 // all three headers' hamburger buttons trigger the exact same overlay via one
 // custom event instead of drifting out of sync with their own copies.
@@ -76,7 +76,7 @@ export default function MobileNavOverlay({ STATIONS }: Props) {
           Home
         </a>
         <span className="flex flex-col items-center gap-5">
-          <span className="text-[11px] text-[#d7b158]">Our Stations</span>
+          <span className="text-[11px] text-[#d7b158]">Stations</span>
           {STATIONS.filter((s) => s.id !== "wjrn").map((station) => (
             <a
               key={station.id}
@@ -102,14 +102,14 @@ export default function MobileNavOverlay({ STATIONS }: Props) {
           Library
         </a>
         <a
-          href="/about"
+          href="/live"
           onClick={(e: React.MouseEvent) => {
             e.preventDefault();
-            go("/about");
+            go("/live");
           }}
           className="text-2xl text-[#f3ede2]/85 hover:text-[#d7b158] transition-colors"
         >
-          About
+          Live
         </a>
       </nav>
 

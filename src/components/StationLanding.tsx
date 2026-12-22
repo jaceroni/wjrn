@@ -498,7 +498,7 @@ export default function StationLanding({ stationId }: StationLandingProps) {
 
           <div className="relative group py-2">
             <span className="text-[#f3ede2]/80 group-hover:text-[var(--nav-accent)] transition-colors cursor-pointer">
-              Our Stations
+              Stations
             </span>
             <div className="absolute left-1/2 -translate-x-1/2 top-full opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pt-2">
               <div className="flex flex-col rounded-lg border border-white/10 bg-[#0c0908]/95 backdrop-blur-md shadow-2xl overflow-hidden">
@@ -538,15 +538,15 @@ export default function StationLanding({ stationId }: StationLandingProps) {
           </a>
           <span className="text-[var(--nav-accent)] text-[30px] leading-none">&middot;</span>
           <a
-            href="/about"
+            href="/live"
             onClick={(e: React.MouseEvent) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
               e.preventDefault();
-              navigate("/about");
+              navigate("/live");
             }}
             className="text-[#f3ede2]/80 hover:text-[var(--nav-accent)] transition-colors"
           >
-            About
+            Live
           </a>
         </nav>
 

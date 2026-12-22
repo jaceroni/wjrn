@@ -166,7 +166,7 @@ export default function Terms({ STATIONS }: TermsProps) {
 
             <div className="relative group py-2">
               <span className="text-[#f3ede2]/80 group-hover:text-[#d7b158] transition-colors cursor-pointer">
-                Our Stations
+                Stations
               </span>
               <div className="absolute left-1/2 -translate-x-1/2 top-full opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pt-2">
                 <div className="flex flex-col rounded-lg border border-white/10 bg-[#0c0908]/95 backdrop-blur-md shadow-2xl overflow-hidden">
@@ -185,8 +185,8 @@ export default function Terms({ STATIONS }: TermsProps) {
             </div>
 
             <span className="text-[#d7b158] text-[30px] leading-none">&middot;</span>
-            <a href="/about" onClick={go("/about")} className="text-[#f3ede2]/80 hover:text-[#d7b158] transition-colors">
-              About
+            <a href="/live" onClick={go("/live")} className="text-[#f3ede2]/80 hover:text-[#d7b158] transition-colors">
+              Live
             </a>
             <span className="text-[#d7b158] text-[30px] leading-none">&middot;</span>
             <a

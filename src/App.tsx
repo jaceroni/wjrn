@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import ReactDOM from "react-dom";
 import AppRetro, { STATIONS } from "./AppRetro";
 import StationLanding from "./components/StationLanding";
-import AboutWjrn from "./components/AboutWjrn";
+import Live from "./components/Live";
 import Library from "./components/Library";
 import Privacy from "./components/Privacy";
 import Terms from "./components/Terms";
@@ -22,7 +22,7 @@ const SLUG_TO_STATION: { [key: string]: string } = {
 type ViewState =
   | { type: "retro" }
   | { type: "station"; stationId: string }
-  | { type: "about" }
+  | { type: "live" }
   | { type: "library" }
   | { type: "privacy" }
   | { type: "terms" };
@@ -30,7 +30,7 @@ type ViewState =
 function resolveView(): ViewState {
   if (typeof window === "undefined") return { type: "retro" };
   const path = window.location.pathname;
-  if (path.startsWith("/about")) return { type: "about" };
+  if (/^\/live\/?$/.test(path)) return { type: "live" };
   if (path.startsWith("/library")) return { type: "library" };
   if (path.startsWith("/privacy")) return { type: "privacy" };
   if (path.startsWith("/terms")) return { type: "terms" };
@@ -128,7 +128,7 @@ export default function App() {
       {view.type === "station" && (
         <StationLanding stationId={(view as { type: "station"; stationId: string }).stationId} />
       )}
-      {view.type === "about" && <AboutWjrn STATIONS={STATIONS} />}
+      {view.type === "live" && <Live STATIONS={STATIONS} />}
       {view.type === "library" && <Library STATIONS={STATIONS} />}
       {view.type === "privacy" && <Privacy STATIONS={STATIONS} />}
       {view.type === "terms" && <Terms STATIONS={STATIONS} />}

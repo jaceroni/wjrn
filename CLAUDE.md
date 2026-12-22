@@ -57,7 +57,7 @@ import { navigate } from "../navigate";
 | `/bridge-city-hang-suite` | `StationLanding` (stationId: `bridge_city`) |
 | `/the-golden-boombox` | `StationLanding` (stationId: `golden_boombox`) |
 | `/library` | `Library` (record collection, see "Library page" below) |
-| `/about` | `AboutWjrn` (team page; renamed from `/about-wjrn` 2026-08-06 — nginx 301-redirects the old URL) |
+| `/live` | `Live` (site menu + the `/live-stream/` room in a frame, `?embed=true`; phones get `&popout=true`, TV only). Added 2026-12-22 |
 
 Nginx has explicit `location` blocks for each of these that serve `index.html`.
 
@@ -306,6 +306,11 @@ A standalone, non-SPA page at **`/the-rock-garden/disco/`**: a spinnable "root b
 - `library/feed.py` runs on the VPS **only when someone presses "Sync library"** (no cron or other schedule, Jace's call 2026-12-22). It sends conditional requests, so unchanged files cost an empty 304 and nothing is rebuilt. Output: `/var/www/wjrn-library-data/library.json(.gz)` (outside the web root), mapped in at `/library/data/`. Keeps the last good file on any error or a >50% shrink. After editing it run `bash library/install.sh` (`deploy.sh` doesn't copy it). Test: `python3 library/test_feed.py`.
 - **"Sync library" button** (public): POST `/library/sync` → `library/sync_server.py` (systemd `wjrn-library-sync`, 127.0.0.1:18002) runs that check, at most once per 30s. It only sees what CrateView has published; it does not sync Discogs.
 - **Song titles:** CrateView's `track-index.json` lags (rebuilt only when WordPress's "Warm queued records" step finishes), so `feed.py` also reads `releases/<id>.json` for any release the index misses (100 per press, cached in `/var/lib/wjrn-library/`, missing files asked for again only after a source file changes).
+
+---
+
+## About page removed (2026-12-22)
+Jace removed it: `AboutWjrn.tsx` is deleted and nginx 301s `/about` and `/about-wjrn` to `/`. Sections below that mention the About page or its busts are history (`HeroQuote` still uses the same bust interaction). Menu is now Home · Stations · Library · Live.
 
 ---
 
