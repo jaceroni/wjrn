@@ -63,13 +63,12 @@ export default function LiveNowBadge() {
   if (!isChannelLive || dismissed || targetInView || path.startsWith("/live")) return null;
 
   // Clicking the badge always stops whatever's playing (station or on-demand) — the
-  // viewer is switching to the broadcast. Desktop opens the standalone /live-stream/
-  // page in a new tab (the site tab stays put); phones can't use that page well (the
-  // cover-scaled scene crops the TV), so they go to the station's TV on the page instead.
+  // viewer is switching to the broadcast. Desktop goes to the /live page within the site;
+  // phones go to the station's TV on the page.
   const handleClick = () => {
     stopPlayback();
     if (window.matchMedia("(min-width: 768px)").matches) {
-      window.open(`/live-stream/${liveStationId ? `?station=${liveStationId}` : ""}`, "_blank", "noopener");
+      navigate("/live");
       return;
     }
     if (!onTargetPage) navigate(targetPath);

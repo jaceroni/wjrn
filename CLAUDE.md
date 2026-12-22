@@ -329,6 +329,11 @@ The next show's logo (white, 6% opacity, painted on a canvas) bounces DVD-style 
 
 ---
 
+## One address for the live room (2026-12-22)
+`/live` is the only public address. nginx 302s a direct `/live-stream/` visit there unless the query has `embed=true` (the `/live` frame) or `popout=true` (station-page pop-out TV). The floating LIVE badge on desktop `navigate("/live")`s instead of opening a tab. Older notes about the badge or visitors opening `/live-stream/` are superseded.
+
+---
+
 ## Social share image
 `public/assets/images/wjrn-thumbnail.jpg` — referenced in `index.html` OG/Twitter meta tags. To update: replace the file, run `deploy.sh`. No code changes needed.
 
