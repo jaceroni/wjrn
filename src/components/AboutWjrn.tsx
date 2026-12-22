@@ -239,7 +239,7 @@ export default function AboutWjrn({ STATIONS }: AboutWjrnProps) {
         <h1 className="max-w-[12.2em] text-[36px] sm:text-5xl md:text-6xl font-extrabold leading-[0.95] tracking-normal text-[#f3ede2] uppercase select-none font-display">
           The People Behind The Signal
         </h1>
-        <p className="text-xs md:text-sm lg:text-base text-neutral-400 leading-relaxed font-light font-mono mt-6 max-w-2xl">
+        <p className="text-xs md:text-sm lg:text-base text-neutral-400 leading-relaxed font-light font-sans mt-6 max-w-2xl">
           WJRN is an independent, 24/7 broadcast network built and run out of California. No algorithm, no
           label commitments, just a series of shows that are mixed live in front of a studio audience and
           kept in rotation around the clock. Here's the crew that's keeping it fresh...
@@ -303,7 +303,7 @@ export default function AboutWjrn({ STATIONS }: AboutWjrnProps) {
                     {member.role}
                   </span>
                 </div>
-                <p className="text-xs text-neutral-400 leading-relaxed font-mono">
+                <p className="text-xs text-neutral-400 leading-relaxed font-sans">
                   {member.bio}
                 </p>
               </div>
