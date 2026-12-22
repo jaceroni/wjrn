@@ -39,7 +39,6 @@ export default function Library({ STATIONS }: { STATIONS: Station[] }) {
   const [shelves, setShelves] = useState<string[]>([]);
   const [failed, setFailed] = useState(false);
   const [query, setQuery] = useState("");
-  const [shelf, setShelf] = useState<number | null>(null);
   const [limit, setLimit] = useState(PAGE_SIZE);
   const [requested, setRequested] = useState<Album | null>(null);
   const [syncing, setSyncing] = useState(false);
@@ -81,12 +80,6 @@ export default function Library({ STATIONS }: { STATIONS: Station[] }) {
     }
   };
 
-  const shelfCounts = useMemo(() => {
-    const counts: number[] = [];
-    albums?.forEach((a) => { counts[a.shelf] = (counts[a.shelf] || 0) + 1; });
-    return counts;
-  }, [albums]);
-
   // Artist/title matches need every word; otherwise the whole phrase must appear in one track title.
   const results = useMemo(() => {
     if (!albums) return [];
@@ -94,16 +87,15 @@ export default function Library({ STATIONS }: { STATIONS: Station[] }) {
     const words = q.split(/\s+/).filter(Boolean);
     const out: { album: Album; track?: string }[] = [];
     for (const album of albums) {
-      if (shelf !== null && album.shelf !== shelf) continue;
       if (words.every((w) => album.haystack.includes(w))) out.push({ album });
       else if (q.length >= 3 && album.trackText.includes(q)) {
         out.push({ album, track: album.tracks.find((t) => normalize(t).includes(q)) });
       }
     }
     return out;
-  }, [albums, deferredQuery, shelf]);
+  }, [albums, deferredQuery]);
 
-  useEffect(() => { setLimit(PAGE_SIZE); }, [deferredQuery, shelf]);
+  useEffect(() => { setLimit(PAGE_SIZE); }, [deferredQuery]);
 
   useEffect(() => {
     const el = moreRef.current;
@@ -128,11 +120,6 @@ export default function Library({ STATIONS }: { STATIONS: Station[] }) {
     e.preventDefault();
     navigate(path);
   };
-
-  const chip = (active: boolean) =>
-    `px-3 py-1.5 rounded-full border text-[10px] font-mono uppercase tracking-[0.15em] whitespace-nowrap transition-colors ${
-      active ? "bg-[#d7b158] border-[#d7b158] text-[#120e0b]" : "border-[#d7b158]/25 text-[#f3ede2]/70 hover:text-[#d7b158]"
-    }`;
 
   return (
     <div
@@ -235,20 +222,17 @@ export default function Library({ STATIONS }: { STATIONS: Station[] }) {
 
       {/* Hero */}
       <section className="relative z-10 w-full max-w-5xl mx-auto text-center flex flex-col items-center -mt-[31px] md:mt-0">
-        <span className="text-[10px] uppercase font-mono tracking-[0.25em] text-[#d7b158] mb-3">The Studio Collection</span>
+        <span className="text-[10px] uppercase font-mono tracking-[0.25em] text-[#d7b158] mb-3">WJRN All Vinyl</span>
         <h1 className="text-[36px] sm:text-5xl md:text-6xl font-extrabold leading-[0.95] uppercase font-display">
-          The Library
+          Music Library
         </h1>
         <p className="text-xs md:text-sm lg:text-base text-neutral-400 leading-relaxed font-light mt-6 max-w-2xl">
-          Every record on the studio shelves. Search by artist, album or song, and if you find something you want
-          to hear, call the hotline and ask for it.
+          Search the WJRN vinyl music library for a song you'd like to hear us play and call the hotline to request
+          it. Tune in to our live shows to hear your request played back on the air.
         </p>
       </section>
 
       <section className="relative z-10 w-full max-w-7xl mx-auto -mt-[30px]">
-        <p className="text-center text-lg md:text-2xl font-extrabold font-display uppercase mb-4">
-          Looking for a song?
-        </p>
         <label className="flex items-center gap-3 w-full max-w-2xl mx-auto rounded-full border border-[#d7b158]/30 bg-[#0a0706] px-5 py-3">
           <Search className="w-4 h-4 text-[#d7b158] shrink-0" />
           <input
@@ -260,22 +244,8 @@ export default function Library({ STATIONS }: { STATIONS: Station[] }) {
             className="w-full bg-transparent outline-none text-base text-[#f3ede2] placeholder:text-[#f3ede2]/40"
           />
         </label>
-        <p className="text-center text-sm text-neutral-400 leading-relaxed mt-3 max-w-xl mx-auto">
-          The covers below are albums. Type a song title to see which ones it's on. Try{" "}
-          <button onClick={() => setQuery("Love Hurts")} className="text-[#d7b158] underline underline-offset-4 hover:text-[#f3ede2]">
-            Love Hurts
-          </button>
-          .
-        </p>
-
         {albums && (
           <>
-            <div className="flex flex-wrap justify-center gap-2 mt-5">
-              <button onClick={() => setShelf(null)} className={chip(shelf === null)}>All {albums.length.toLocaleString()}</button>
-              {shelves.map((name, i) => shelfCounts[i] ? (
-                <button key={name} onClick={() => setShelf(i)} className={chip(shelf === i)}>{name} {shelfCounts[i].toLocaleString()}</button>
-              ) : null)}
-            </div>
             <p aria-live="polite" className="text-center text-[10px] font-mono uppercase tracking-[0.2em] text-[#f3ede2]/60 mt-6">
               {results.length === 0 ? "No albums match that search" : `${results.length.toLocaleString()} ${results.length === 1 ? "album" : "albums"}`}
             </p>
