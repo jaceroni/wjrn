@@ -2,6 +2,7 @@ import React, { useCallback, useDeferredValue, useEffect, useMemo, useRef, useSt
 import { Antenna, Menu, Phone, RefreshCw, Search, X } from "lucide-react";
 import { Station } from "../types";
 import { navigate } from "../navigate";
+import { matchAlbum, normalize, Searchable } from "../utils/librarySearch";
 import { usePlayer } from "../context/PlayerContext";
 import wjrnLogoLight from "../assets/images/wjrn-logo-light.svg";
 import wjrnTileBg from "../assets/images/wjrn-tile-bg-1a.png";
@@ -17,10 +18,7 @@ const PAGE_SIZE = 70;
 // [release_id, artist, title, year, shelf index, cover url, track titles joined by newlines]
 type Row = [number, string, string, number, number, string, string];
 interface LibraryData { shelves: string[]; albums: Row[]; }
-interface Album { id: number; artist: string; title: string; year: number; shelf: number; cover: string; tracks: string[]; haystack: string; trackText: string; }
-
-const normalize = (s: string) =>
-  s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, "and").replace(/['’.]/g, "");
+interface Album extends Searchable { id: number; artist: string; title: string; year: number; shelf: number; cover: string; }
 
 const NAV_HOVER_COLOR: { [key: string]: string } = {
   rock_garden: "hover:text-emerald-400",
@@ -56,7 +54,7 @@ export default function Library({ STATIONS }: { STATIONS: Station[] }) {
       id, artist, title, year, shelf: shelfIdx, cover,
       tracks: tracks ? tracks.split("\n") : [],
       haystack: normalize(`${artist} ${title}`),
-      trackText: normalize(tracks),
+      trackKeys: tracks ? tracks.split("\n").map(normalize) : [],
     })));
     return data.albums.length;
   }, []);
@@ -80,18 +78,12 @@ export default function Library({ STATIONS }: { STATIONS: Station[] }) {
     }
   };
 
-  // Artist/title matches need every word; otherwise the whole phrase must appear in one track title.
   const results = useMemo(() => {
     if (!albums) return [];
-    const q = normalize(deferredQuery).trim();
-    const words = q.split(/\s+/).filter(Boolean);
     const out: { album: Album; track?: string }[] = [];
     for (const album of albums) {
-      // Look for the song even when the artist or album already matched ("Love Hurts" on the album Love Hurts).
-      const track = q.length >= 3 && album.trackText.includes(q)
-        ? album.tracks.find((t) => normalize(t) === q) ?? album.tracks.find((t) => normalize(t).includes(q))
-        : undefined;
-      if (track || words.every((w) => album.haystack.includes(w))) out.push({ album, track });
+      const match = matchAlbum(album, deferredQuery);
+      if (match) out.push({ album, track: match.track });
     }
     return out;
   }, [albums, deferredQuery]);
@@ -242,6 +234,8 @@ export default function Library({ STATIONS }: { STATIONS: Station[] }) {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Type a song, artist or album"
             aria-label="Search the library"
+            spellCheck={false}
+            autoComplete="off"
             className="w-full bg-transparent outline-none text-base text-[#f3ede2] placeholder:text-[#f3ede2]/40"
           />
         </label>
