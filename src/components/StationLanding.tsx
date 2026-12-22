@@ -590,7 +590,7 @@ export default function StationLanding({ stationId }: StationLandingProps) {
           </div>
 
           {/* Description Paragraph */}
-          <p className="text-sm text-neutral-400 font-sans leading-relaxed max-w-xl pl-6 border-l border-white/20">
+          <p className="text-sm lg:text-base text-neutral-400 font-light font-sans leading-relaxed max-w-2xl mx-auto lg:mx-0 text-center lg:text-left">
             {config.description}
           </p>
 
