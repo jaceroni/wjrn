@@ -512,7 +512,7 @@ export default function NebulaHomepage({
               }`}
             />
           </div>
-          <div className="order-1 md:order-2 md:col-span-7 flex flex-col gap-5 text-center md:text-left items-center md:items-start">
+          <div className="order-1 md:order-2 md:col-span-7 md:pl-2 flex flex-col gap-5 text-center md:text-left items-center md:items-start">
             <h2 className="uppercase text-[32px] sm:text-4xl md:text-5xl lg:text-[56px] font-extrabold leading-[1.05] font-display">
               <span className="text-[#f3ede2] block">Built for the Music.</span>
               <span className="text-[#d7b158] block">Not the Market.</span>
