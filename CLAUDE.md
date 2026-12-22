@@ -314,6 +314,11 @@ Jace removed it: `AboutWjrn.tsx` is deleted and nginx 301s `/about` and `/about-
 
 ---
 
+## "jacewon" logo destinations (2026-12-22, Jace's call: same window, never a pop-up)
+Receiver embedded on the homepage → `/player/` (full page load, so homepage audio stops). `/player/` and `/live-stream/` → `/`. `/live` → `/` via postMessage (audio survives). Older notes below about the logo popping out the player are superseded.
+
+---
+
 ## Social share image
 `public/assets/images/wjrn-thumbnail.jpg` — referenced in `index.html` OG/Twitter meta tags. To update: replace the file, run `deploy.sh`. No code changes needed.
 

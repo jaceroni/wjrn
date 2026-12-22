@@ -958,13 +958,8 @@ document.getElementById('hz-ticker').addEventListener('click', function() {
 
 document.getElementById('hz-logo').addEventListener('click', function() {
   if (isSynced) {
-    // Embedded on the homepage — pop out the real standalone player instead
-    // of just reopening the homepage (which is where this embed already lives).
-    window.open(
-      'https://radio.jacewonmusic.com/player/?popout=true',
-      'WJRN',
-      'width=1280,height=443,resizable=no,scrollbars=no'
-    );
+    // Embedded on the homepage: open the full player page (console, smoke, clock) in this same window.
+    window.top.location.href = '/player/';
   } else if (!window.location.search.includes('app=tv')) {
     // Home, in this same window. (The TV app has no homepage to go to.)
     window.location.href = '/';
