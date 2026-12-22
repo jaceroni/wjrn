@@ -334,6 +334,11 @@ The next show's logo (white, 6% opacity, painted on a canvas) bounces DVD-style 
 
 ---
 
+## "Live" menu item lights up on air (2026-12-22)
+`NavLiveLink.tsx` (used by every header and the mobile menu — don't hand-write the link again) turns into a red glowing sign while `isChannelLive` (Twitch) **or** `wjrn_live` is online (the relay). Preview with `?fakelive=1`, clear with `?fakelive=0`.
+
+---
+
 ## Social share image
 `public/assets/images/wjrn-thumbnail.jpg` — referenced in `index.html` OG/Twitter meta tags. To update: replace the file, run `deploy.sh`. No code changes needed.
 

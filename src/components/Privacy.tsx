@@ -2,6 +2,7 @@ import React from "react";
 import { Antenna, Menu } from "lucide-react";
 import { Station } from "../types";
 import { navigate } from "../navigate";
+import NavLiveLink from "./NavLiveLink";
 import { usePlayer } from "../context/PlayerContext";
 import wjrnLogoLight from "../assets/images/wjrn-logo-light.svg";
 import wjrnTileBg from "../assets/images/wjrn-tile-bg-1a.png";
@@ -162,9 +163,7 @@ export default function Privacy({ STATIONS }: PrivacyProps) {
             </div>
 
             <span className="text-[#d7b158] text-[30px] leading-none">&middot;</span>
-            <a href="/live" onClick={go("/live")} className="text-[#f3ede2]/80 hover:text-[#d7b158] transition-colors">
-              Live
-            </a>
+            <NavLiveLink className="text-[#f3ede2]/80 hover:text-[#d7b158] transition-colors" />
             <span className="text-[#d7b158] text-[30px] leading-none">&middot;</span>
             <a
               href="/library"

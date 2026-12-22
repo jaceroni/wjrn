@@ -2,6 +2,7 @@ import React, { useCallback, useDeferredValue, useEffect, useMemo, useRef, useSt
 import { Antenna, Menu, Phone, RefreshCw, Search, X } from "lucide-react";
 import { Station } from "../types";
 import { navigate } from "../navigate";
+import NavLiveLink from "./NavLiveLink";
 import { matchAlbum, normalize, Searchable } from "../utils/librarySearch";
 import { usePlayer } from "../context/PlayerContext";
 import wjrnLogoLight from "../assets/images/wjrn-logo-light.svg";
@@ -188,9 +189,7 @@ export default function Library({ STATIONS }: { STATIONS: Station[] }) {
           <span className="text-[#d7b158] text-[30px] leading-none">&middot;</span>
           <span className="text-[#d7b158]">Library</span>
           <span className="text-[#d7b158] text-[30px] leading-none">&middot;</span>
-          <a href="/live" onClick={go("/live")} className="text-[#f3ede2]/80 hover:text-[#d7b158] transition-colors">
-            Live
-          </a>
+          <NavLiveLink className="text-[#f3ede2]/80 hover:text-[#d7b158] transition-colors" />
         </nav>
 
         <div className="hidden md:flex items-center shrink-0">

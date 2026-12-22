@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { X, Antenna } from "lucide-react";
 import { navigate } from "../navigate";
+import NavLiveLink from "./NavLiveLink";
 import { usePlayer } from "../context/PlayerContext";
 import { Station } from "../types";
 import wjrnLogoLight from "../assets/images/wjrn-logo-light.svg";
@@ -101,16 +102,7 @@ export default function MobileNavOverlay({ STATIONS }: Props) {
         >
           Library
         </a>
-        <a
-          href="/live"
-          onClick={(e: React.MouseEvent) => {
-            e.preventDefault();
-            go("/live");
-          }}
-          className="text-2xl text-[#f3ede2]/85 hover:text-[#d7b158] transition-colors"
-        >
-          Live
-        </a>
+        <NavLiveLink className="text-2xl text-[#f3ede2]/85 hover:text-[#d7b158] transition-colors" onNavigate={() => setIsOpen(false)} />
       </nav>
 
       <div className="pb-8 flex items-center justify-center">

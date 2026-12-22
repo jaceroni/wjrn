@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { Station, NowPlaying, RadioConfig } from "../types";
 import { navigate } from "../navigate";
+import NavLiveLink from "./NavLiveLink";
 import { usePlayer } from "../context/PlayerContext";
 import TwitchSchedule from "./TwitchScheduleRetro";
 import StationCardVisualizer from "./StationCardVisualizer";
@@ -462,17 +463,7 @@ export default function NebulaHomepage({
             Library
           </a>
           <span className="text-[#d7b158] text-[30px] leading-none">&middot;</span>
-          <a
-            href="/live"
-            onClick={(e) => {
-              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
-              e.preventDefault();
-              navigate("/live");
-            }}
-            className="text-[#f3ede2]/80 hover:text-[#d7b158] transition-colors"
-          >
-            Live
-          </a>
+          <NavLiveLink className="text-[#f3ede2]/80 hover:text-[#d7b158] transition-colors" />
         </nav>
 
         {/* Live Indicator (Far Upper Right) */}

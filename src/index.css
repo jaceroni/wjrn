@@ -160,3 +160,18 @@ input[type="search"]::-webkit-search-cancel-button {
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / contain no-repeat;
 }
+
+/* "Live" in the menu while a show is on air: a lit studio sign with a slow glow. */
+.on-air-sign {
+  background: #b0202a;
+  color: #f3ede2;
+  border: 1px solid #d9434c;
+  border-radius: 3px;
+  box-shadow: 0 0 10px rgba(217, 67, 76, 0.45), inset 0 0 8px rgba(255, 140, 140, 0.25);
+  animation: on-air-glow 2.4s ease-in-out infinite;
+}
+.on-air-sign:hover { background: #c42631; }
+@keyframes on-air-glow {
+  50% { box-shadow: 0 0 18px rgba(217, 67, 76, 0.8), inset 0 0 10px rgba(255, 140, 140, 0.35); }
+}
+@media (prefers-reduced-motion: reduce) { .on-air-sign { animation: none; } }

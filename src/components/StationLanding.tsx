@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Play, Pause, Volume2, VolumeX, Antenna, RotateCcw, X, Menu } from "lucide-react";
 import { navigate } from "../navigate";
+import NavLiveLink from "./NavLiveLink";
 import { formatTime } from "../context/PlayerContext";
 import { NowPlaying } from "../types";
 import { usePlayer } from "../context/PlayerContext";
@@ -537,17 +538,7 @@ export default function StationLanding({ stationId }: StationLandingProps) {
             Library
           </a>
           <span className="text-[var(--nav-accent)] text-[30px] leading-none">&middot;</span>
-          <a
-            href="/live"
-            onClick={(e: React.MouseEvent) => {
-              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
-              e.preventDefault();
-              navigate("/live");
-            }}
-            className="text-[#f3ede2]/80 hover:text-[var(--nav-accent)] transition-colors"
-          >
-            Live
-          </a>
+          <NavLiveLink className="text-[#f3ede2]/80 hover:text-[var(--nav-accent)] transition-colors" />
         </nav>
 
         <div className="hidden md:flex items-center shrink-0">
