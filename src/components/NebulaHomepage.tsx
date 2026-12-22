@@ -151,6 +151,17 @@ export default function NebulaHomepage({
   const [crateDraggedTiltDeg, setCrateDraggedTiltDeg] = useState(0);
   const crateDragStartClientXRef = useRef(0);
   const crateDragStartTiltDegRef = useRef(0);
+  // A click (not a tilt-drag) opens the Library: the crate dips while pressed, springs back with an
+  // overshoot, and the page changes once that has been seen.
+  const [isCratePressed, setIsCratePressed] = useState(false);
+  const crateWasDraggedRef = useRef(false);
+  const crateNavTimerRef = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(crateNavTimerRef.current), []);
+
+  const openLibrary = () => {
+    window.clearTimeout(crateNavTimerRef.current);
+    crateNavTimerRef.current = window.setTimeout(() => navigate("/library"), 380);
+  };
 
   useEffect(() => {
     const handleMove = (e: MouseEvent) => {
@@ -169,6 +180,10 @@ export default function NebulaHomepage({
     if (!isCrateDragging) return;
     const handleMove = (e: MouseEvent) => {
       const dx = e.clientX - crateDragStartClientXRef.current;
+      if (Math.abs(dx) > 6) {
+        crateWasDraggedRef.current = true;
+        setIsCratePressed(false);
+      }
       const deg = crateDragStartTiltDegRef.current + (dx / 150) * CRATE_MAX_TILT_DEG;
       setCrateDraggedTiltDeg(Math.max(-CRATE_MAX_TILT_DEG, Math.min(CRATE_MAX_TILT_DEG, deg)));
     };
@@ -183,6 +198,7 @@ export default function NebulaHomepage({
 
   const handleCrateMouseDown = (e: React.MouseEvent) => {
     e.preventDefault();
+    crateWasDraggedRef.current = false;
     crateDragStartClientXRef.current = e.clientX;
     crateDragStartTiltDegRef.current = crateAmbientTilt;
     setCrateDraggedTiltDeg(crateAmbientTilt);
@@ -513,14 +529,33 @@ export default function NebulaHomepage({
             <img
               ref={crateRef}
               src={homeCrate}
-              alt="A wooden crate of vinyl records — click and drag to tilt"
+              alt="Search the WJRN music library"
               draggable={false}
               onMouseDown={handleCrateMouseDown}
-              role="button"
+              role="link"
               tabIndex={0}
-              style={{ transition: "transform 150ms ease-out", transform: crateTransform }}
+              onPointerDown={() => setIsCratePressed(true)}
+              onPointerUp={() => setIsCratePressed(false)}
+              onPointerLeave={() => setIsCratePressed(false)}
+              onPointerCancel={() => setIsCratePressed(false)}
+              onClick={() => { if (!crateWasDraggedRef.current) openLibrary(); }}
+              onKeyDown={(e) => {
+                if (e.key !== "Enter") return;
+                setIsCratePressed(true);
+                window.setTimeout(() => setIsCratePressed(false), 110);
+                openLibrary();
+              }}
+              style={{
+                // Fast on the way down; a springy overshoot on the way back up.
+                transition: `transform 150ms ease-out, ${isCratePressed
+                  ? "scale 90ms ease-out, translate 90ms ease-out"
+                  : "scale 450ms cubic-bezier(0.34, 2.4, 0.5, 1), translate 450ms cubic-bezier(0.34, 2.4, 0.5, 1)"}`,
+                transform: crateTransform,
+                scale: isCratePressed ? "0.93" : "1",
+                translate: isCratePressed ? "0 10px" : "0 0",
+              }}
               className={`w-auto h-auto max-w-full md:max-w-[110%] max-h-[380px] sm:max-h-[462px] select-none drop-shadow-[0_20px_40px_rgba(0,0,0,0.45)] ${
-                isCrateDragging ? "cursor-grabbing" : "cursor-grab"
+                isCrateDragging && !isCratePressed ? "cursor-grabbing" : "cursor-pointer"
               }`}
             />
           </div>
