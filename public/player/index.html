@@ -965,8 +965,9 @@ document.getElementById('hz-logo').addEventListener('click', function() {
       'WJRN',
       'width=1280,height=443,resizable=no,scrollbars=no'
     );
-  } else {
-    window.open('https://radio.jacewonmusic.com', '_blank');
+  } else if (!window.location.search.includes('app=tv')) {
+    // Home, in this same window. (The TV app has no homepage to go to.)
+    window.location.href = '/';
   }
 });
 

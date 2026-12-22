@@ -108,7 +108,6 @@ html, body {
   100% { offset-distance: 100%; transform: scale(var(--end-scale, 1.3)) scaleX(var(--end-scale-x, 1.15)) scaleY(var(--end-scale-y, 1.6)) rotate(var(--rot-end, 0deg)); opacity: 0; }
 }
 /* Embed mode (?embed=true): shown inside the site's /live page, under the site menu. */
-html.embed #cta-logo { display: none; }
 html.embed body, html.embed, html.embed #scene.popout-mode { background: transparent !important; }
 @media (max-width: 767px) { html.embed #countdown .label { font-size: 40px; } html.embed #countdown .time { font-size: 112px; } }
 @media (prefers-reduced-motion: reduce) { #cig-smoke { display: none; } .vcr-colon { animation: none; } }
@@ -129,7 +128,7 @@ html.embed body, html.embed, html.embed #scene.popout-mode { background: transpa
       <img id="frame" src="./wjrn-twitch-live-stream-tv-1280x825.png" alt="">
       <!-- CTA click zones over the text baked into the frame's bottom row (native px) -->
       <a class="cta" id="cta-chat" href="https://www.twitch.tv/jacewonmusic" target="_blank" rel="noopener noreferrer" aria-label="Join the chat on Twitch" style="left:102px;top:741px;width:152px;height:39px"></a>
-      <a class="cta" id="cta-logo" href="https://wjrnradio.com" aria-label="Back to WJRN Radio" style="left:560px;top:741px;width:163px;height:39px"></a>
+      <a class="cta" id="cta-logo" href="/" aria-label="Back to WJRN Radio" style="left:560px;top:741px;width:163px;height:39px"></a>
       <a class="cta" id="cta-follow" href="https://www.instagram.com/jacewonmusic/" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram" style="left:1021px;top:741px;width:156px;height:39px"></a>
     </div>
     <div id="vcr-clock" class="backdrop-fx" aria-hidden="true"></div>
@@ -140,10 +139,16 @@ html.embed body, html.embed, html.embed #scene.popout-mode { background: transpa
 <script>
 var params = new URLSearchParams(window.location.search);
 var isPopout = params.get('popout') === 'true';
-if (isPopout) { var logoLink = document.getElementById('cta-logo'); logoLink.target = '_blank'; logoLink.rel = 'noopener'; }
 var isEmbed = params.get('embed') === 'true';
 if (isEmbed) document.documentElement.classList.add('embed');
 var TWITCH_CHANNEL = 'jacewonmusic';
+// Inside /live the site does the navigating, so going home doesn't reload it and stop the music.
+if (isEmbed && window.parent !== window) {
+  document.getElementById('cta-logo').addEventListener('click', function (e) {
+    e.preventDefault();
+    window.parent.postMessage({ source: 'wjrn-live', type: 'home' }, window.location.origin);
+  });
+}
 
 // ── SCHEDULE ──────────────────────────────────────────────────────────────────
 // Mirrors src/utils/showSchedule.ts in the React app — keep the two in sync if a show

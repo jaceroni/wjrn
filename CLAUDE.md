@@ -57,7 +57,7 @@ import { navigate } from "../navigate";
 | `/bridge-city-hang-suite` | `StationLanding` (stationId: `bridge_city`) |
 | `/the-golden-boombox` | `StationLanding` (stationId: `golden_boombox`) |
 | `/library` | `Library` (record collection, see "Library page" below) |
-| `/live` | `Live` (site menu + the `/live-stream/` room in a frame, `?embed=true`; phones get `&popout=true`, TV only). Added 2026-12-22 |
+| `/live` | `Live` (no header; the "jacewon" logo goes home via postMessage so audio survives; it's the `/live-stream/` room in a frame, `?embed=true`; phones get `&popout=true`, TV only). Added 2026-12-22 |
 
 Nginx has explicit `location` blocks for each of these that serve `index.html`.
 

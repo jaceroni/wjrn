@@ -128,7 +128,7 @@ export default function App() {
       {view.type === "station" && (
         <StationLanding stationId={(view as { type: "station"; stationId: string }).stationId} />
       )}
-      {view.type === "live" && <Live STATIONS={STATIONS} />}
+      {view.type === "live" && <Live />}
       {view.type === "library" && <Library STATIONS={STATIONS} />}
       {view.type === "privacy" && <Privacy STATIONS={STATIONS} />}
       {view.type === "terms" && <Terms STATIONS={STATIONS} />}
