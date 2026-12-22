@@ -96,7 +96,7 @@ const STATION_CONFIGS: { [key: string]: StationConfig } = {
     name: "THE ROCK GARDEN",
     genres: ["CLASSIC ROCK", "FUNK", "BLUES", "JAZZ"],
     description:
-      "Where the groove was born, the funk was forged, and every sample we love found its soul. This is The Rock Garden — an all-vinyl experience broadcasted live every Tuesday at 7PM Pacific.",
+      "Somewhere past the city limits, a wolf is howling into a microphone and the needle just dropped on a record that crackles before it swings. That's the room you're in — the songs that raised you sitting right beside the ones that slipped past you, every one of them pulled from a crate and played loud enough to feel in your chest. You'll come for the nostalgia and leave with a list of records to hunt for. 💚 Live every Tuesday at 7 PM Pacific.",
     sensory: {
       soundsLike: "Dusty Wax",
       smellsLike: "Leather & Tobacco",
@@ -152,7 +152,7 @@ const STATION_CONFIGS: { [key: string]: StationConfig } = {
     name: "BRIDGE CITY HANG SUITE",
     genres: ["GROWNFOLK R&B", "SOUL", "ELECTRONICA"],
     description:
-      "Late nights, afterhours, deep cuts, and all the classics that make you feel some sort of way. Sometimes uptempo, sometimes a slow burn...either, always a vibe. Bridge City Hang Suite is grown-folk R&B at its purest — curated for the after-hours crowd, live every Wednesday at 7PM Pacific.",
+      "The city is wet, the neon is pink, and somebody just poured you something dark. This is the hour when the grown folks take over — slow burns that smolder, steppers that move hips, songs that say the things people only say after midnight. The chat flirts, the lights stay low, and nobody here is in a hurry to go home. Don't forget to bring your towels. 🩷 Live every Wednesday at 7 PM Pacific.",
     sensory: {
       soundsLike: "A Panther in Heat",
       smellsLike: "Nag Champa & Cognac",
@@ -208,7 +208,7 @@ const STATION_CONFIGS: { [key: string]: StationConfig } = {
     name: "THE GOLDEN BOOMBOX",
     genres: ["GOLDEN ERA HIP-HOP", "FUTURE CLASSICS"],
     description:
-      "From Queensbridge to Compton, from '88 to now — The Golden Boombox runs the full spectrum of real hip-hop, no features required. Live every Thursday at 7PM Pacific.",
+      "Picture the park after dark: a boombox on the bench, cardboard on the concrete, and a circle forming because the break just dropped. That's the energy — raw rhymes over dusty drums, B-boys and B-girls trading moves, and a strict door policy against anything that sold out. If you were there, it'll feel like home. If you weren't, school is now in session 💛 Live every Thursday at 7 PM Pacific.",
     sensory: {
       soundsLike: "College Radio",
       smellsLike: "Blacktop & Cardboard",
