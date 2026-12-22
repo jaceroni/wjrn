@@ -50,6 +50,14 @@ put("collection", {"items": [album(1)]}, 4000)
 assert run().returncode == 1 and len(albums()) == 3, "shrink guard"
 put("collection", {"items": [album(1), album(2), album(3), album(4)]}, 5000)
 assert run().returncode == 0 and len(albums()) == 4, "recovers"
+# a record the track index doesn't know gets its titles from its own release file
+os.mkdir(os.path.join(src, "releases"))
+put("releases/2", {"tracklist": [{"type_": "heading", "title": "Side A"}, {"type_": "track", "title": "Brownstone"}]}, 1000)
+os.remove(os.path.join(state, "release-missed.json"))   # skip the retry wait
+assert "album track lists added: 1" in run().stdout, "release file read even when no source changed"
+assert [a[6] for a in albums() if a[0] == 2] == ["brownstone"], "song becomes searchable"
+assert run().stdout == "", "read once, not again"
+
 # the button: same check, rate limited
 os.environ.update(env, WJRN_LIBRARY_COOLDOWN="3600")
 sys.path.insert(0, HERE)
