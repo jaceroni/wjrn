@@ -18,6 +18,7 @@ import listenButtonBgTrg from "../assets/images/wjrn-station-page-player-button-
 import listenButtonBgBchs from "../assets/images/wjrn-station-page-player-button-bchs.png";
 import listenButtonBgGbs from "../assets/images/wjrn-station-page-player-button-gbs.png";
 import StationLiveTV from "./StationLiveTV";
+import { useLiveStatus } from "../context/LiveStatusContext";
 
 // Wood-frame / brushed-aluminum player panel — content sits inset from the plate edge
 // by this percentage on all sides, clearing the gold corner bolts (measured via pixel
@@ -404,6 +405,11 @@ export default function StationLanding({ stationId }: StationLandingProps) {
   }, [stationId]);
 
   const isLive = contextMeta.isOnline;
+  // While THIS station's show is live on Twitch, the TV moves from the bottom of the page to the
+  // very top (just under the header) and drops back down when the stream ends. Done with CSS
+  // `order` on the flex-column root, not by moving the JSX, so the Twitch embed is never remounted.
+  const { liveStationId } = useLiveStatus();
+  const tvOnTop = liveStationId === stationId;
   const isThisStationOnDemand = isOnDemand && activeStationId === stationId;
   const pageAudioStateFull = isThisStationOnDemand ? audioState : pageAudioState;
 
@@ -448,7 +454,7 @@ export default function StationLanding({ stationId }: StationLandingProps) {
       {/* ------------------------------------------------------------------ */}
       {/* Header — Logo / Nav / Live Indicator                               */}
       {/* ------------------------------------------------------------------ */}
-      <div className="relative z-30">
+      <div className="relative z-30 order-1">
       <header
         className="w-full flex items-center justify-between pb-[22px] max-w-7xl mx-auto gap-4"
         style={{ "--nav-accent": config.primaryColor } as React.CSSProperties}
@@ -553,7 +559,7 @@ export default function StationLanding({ stationId }: StationLandingProps) {
       </div>
 
       {/* 3. Main Centerpiece Grid Layout */}
-      <section className="relative z-10 w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mt-[39px] md:mt-15">
+      <section className="relative z-10 w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start order-3 mt-[39px] md:mt-15">
         
         {/* Left Column: Eyebrow, Station Name, Description, and Sensory Cards */}
         <div className="lg:col-span-7 flex flex-col gap-6 lg:gap-8">
@@ -776,7 +782,7 @@ export default function StationLanding({ stationId }: StationLandingProps) {
       {/* ------------------------------------------------------------------ */}
       {/* On-demand section                                                   */}
       {/* ------------------------------------------------------------------ */}
-      <section className="relative z-10 w-full max-w-7xl mx-auto pt-16 md:pt-24 pb-20">
+      <section className="relative z-10 w-full max-w-7xl mx-auto order-4 pt-16 md:pt-24 pb-20">
 
         {/* Section header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
@@ -882,14 +888,20 @@ export default function StationLanding({ stationId }: StationLandingProps) {
       </section>
 
       {/* Live broadcast TV — countdown until this station's show, Twitch embed while it's on air */}
-      <section className="relative z-10 w-full max-w-7xl mx-auto pb-20">
+      {/* Live: order-2 = right under the header, with the same clear space above it the hero has
+          (the hero's own top margin then supplies the gap below). Off air: order-5 = bottom. */}
+      <section
+        className={`relative z-10 w-full max-w-7xl mx-auto ${
+          tvOnTop ? "order-2 mt-[39px] md:mt-15" : "order-5 pb-20"
+        }`}
+      >
         <StationLiveTV stationId={stationId} />
       </section>
 
       {/* ------------------------------------------------------------------ */}
       {/* Footer                                                              */}
       {/* ------------------------------------------------------------------ */}
-      <footer className="relative z-10 w-full max-w-7xl mx-auto border-t border-white/5 pt-5 mt-8 flex flex-col md:flex-row items-center justify-between text-[10px] font-mono text-[#f3ede2]/60 uppercase tracking-widest gap-4">
+      <footer className="relative z-10 w-full max-w-7xl mx-auto border-t border-white/5 pt-5 mt-8 order-6 flex flex-col md:flex-row items-center justify-between text-[10px] font-mono text-[#f3ede2]/60 uppercase tracking-widest gap-4">
         <div className="flex flex-col items-center md:items-start gap-1 text-center md:text-left">
           <span>For Promotional Use Only</span>
           <span>All Music Is The Property Of Its Respective Owners</span>
@@ -906,7 +918,7 @@ export default function StationLanding({ stationId }: StationLandingProps) {
           collapses back to 0 the instant the bar is dismissed/hidden. */}
       <div
         aria-hidden="true"
-        className="transition-[height] duration-300 ease-in-out"
+        className="order-7 transition-[height] duration-300 ease-in-out"
         style={{ height: isMiniPlayerVisible ? "83px" : "0px" }}
       />
     </div>
