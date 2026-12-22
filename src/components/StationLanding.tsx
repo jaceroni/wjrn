@@ -208,7 +208,7 @@ const STATION_CONFIGS: { [key: string]: StationConfig } = {
     name: "THE GOLDEN BOOMBOX",
     genres: ["GOLDEN ERA HIP-HOP", "FUTURE CLASSICS"],
     description:
-      "Picture the park after dark: a boombox on the bench, cardboard on the concrete, and a circle forming because the break just dropped. That's the energy — raw rhymes over dusty drums, B-boys and B-girls trading moves, and a strict door policy against anything that sold out. If you were there, it'll feel like home. If you weren't, school is now in session 💛 Live every Thursday at 7 PM Pacific.",
+      "Picture the park after dark: a boombox on the bench, cardboard on the concrete, and a circle forming because the break just dropped. That's the energy — raw rhymes over dusty drums, B-boys and B-girls trading moves, and a strict door policy against anything that sold out. If you were there, it'll feel like home. If you weren't, class is now in session 💛 Live every Thursday at 7 PM Pacific.",
     sensory: {
       soundsLike: "College Radio",
       smellsLike: "Blacktop & Cardboard",
