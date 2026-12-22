@@ -3,6 +3,7 @@ import { Antenna, Menu } from "lucide-react";
 import { Station } from "../types";
 import { navigate } from "../navigate";
 import { usePlayer } from "../context/PlayerContext";
+import TwitchSchedule from "./TwitchScheduleRetro";
 import wjrnLogoLight from "../assets/images/wjrn-logo-light.svg";
 import wjrnTileBg from "../assets/images/wjrn-tile-bg-1a.png";
 import bustJace from "../assets/images/bust-jace-default.png";
@@ -310,6 +311,15 @@ export default function AboutWjrn({ STATIONS }: AboutWjrnProps) {
             );
           })}
         </div>
+      </section>
+
+      {/* Live TV + weekly broadcast schedule — same card as the homepage, so anyone reading about
+          the team can see what's on and when (cards link to each station's page). */}
+      <section className="relative z-10 w-full max-w-7xl mx-auto">
+        <TwitchSchedule
+          twitchChannel="jacewonmusic"
+          scheduledDaysText="LIVE on Twitch.tv Tues, Weds, & Thursdays @ 7PM Pacific"
+        />
       </section>
 
       {/* Footer */}

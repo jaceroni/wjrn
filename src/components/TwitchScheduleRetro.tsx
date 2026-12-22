@@ -1,10 +1,11 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, type MouseEvent as ReactMouseEvent } from "react";
 import { Tv, Calendar, ArrowRight } from "lucide-react";
 import twitchCardBg from "../assets/images/twitch-card-bg.png";
 import twitchCardBgKo from "../assets/images/twitch-card-bg-ko.png";
 import twitchCardBgMobile from "../assets/images/twitch-card-bg-mobile.png";
 import twitchCardBgKoMobile from "../assets/images/twitch-card-bg-ko-mobile.png";
 import twitchJoinButtonBg from "../assets/images/wjrn-home-player-button-twitch.png";
+import { navigate } from "../navigate";
 
 declare global {
   interface Window {
@@ -35,6 +36,8 @@ interface BroadcastEvent {
   time: string;
   title: string;
   description: string;
+  /** That show's station landing page — the schedule card links here. */
+  path: string;
 }
 
 const BROADCAST_EVENTS: BroadcastEvent[] = [
@@ -42,21 +45,32 @@ const BROADCAST_EVENTS: BroadcastEvent[] = [
     day: "Tuesday",
     time: "7:00 PM - 9:00 PM PST",
     title: "The Rock Garden",
-    description: "All Vinyl Classic Rock, Funk, Blues, & Jazz."
+    description: "All Vinyl Classic Rock, Funk, Blues, & Jazz.",
+    path: "/the-rock-garden"
   },
   {
     day: "Wednesday",
     time: "7:00 PM - 9:30 PM PST",
     title: "Bridge City Hang Suite",
-    description: "Grownfolk R&B, Soul, & Electronica."
+    description: "Grownfolk R&B, Soul, & Electronica.",
+    path: "/bridge-city-hang-suite"
   },
   {
     day: "Thursday",
     time: "7:00 PM - 11:00 PM PST",
     title: "The Golden Boombox",
-    description: "Golden Era & Future Classic Hip-Hop."
+    description: "Golden Era & Future Classic Hip-Hop.",
+    path: "/the-golden-boombox"
   }
 ];
+
+// SPA navigation for the schedule cards (never a bare reload — it would stop the audio).
+// Modifier/middle clicks fall through to the browser so "open in new tab" still works.
+const goToShow = (e: ReactMouseEvent, path: string) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
+  e.preventDefault();
+  navigate(path);
+};
 
 interface TwitchScheduleProps {
   twitchChannel: string;
@@ -320,9 +334,11 @@ export default function TwitchSchedule({ twitchChannel, scheduledDaysText }: Twi
                 if (evt.title.includes("Golden Boombox")) showColor = "#e2ac00"; // golden yellow
 
                 return (
-                  <div
+                  <a
                     key={idx}
-                    className="flex items-start gap-2 p-1 rounded-lg bg-[#090605]/80 border border-white/5"
+                    href={evt.path}
+                    onClick={(e) => goToShow(e, evt.path)}
+                    className="flex items-start gap-2 p-1 rounded-lg bg-[#090605]/80 border border-white/5 active:bg-[#0b0807]/90 cursor-pointer"
                   >
                     <div className="w-14 shrink-0">
                       <div className="text-[9px] font-mono font-bold uppercase" style={{ color: showColor }}>{evt.day}</div>
@@ -333,7 +349,7 @@ export default function TwitchSchedule({ twitchChannel, scheduledDaysText }: Twi
                         {evt.title}
                       </h4>
                     </div>
-                  </div>
+                  </a>
                 );
               })}
             </div>
@@ -435,9 +451,11 @@ export default function TwitchSchedule({ twitchChannel, scheduledDaysText }: Twi
                 if (evt.title.includes("Golden Boombox")) showColor = "#e2ac00"; // golden yellow
 
                 return (
-                  <div
+                  <a
                     key={idx}
-                    className="group/item flex items-start gap-2 xl:gap-3.5 p-1 xl:p-3 rounded-xl bg-[#090605]/80 border border-white/5 hover:bg-[#0b0807]/90 hover:border-white/10 transition-all duration-200"
+                    href={evt.path}
+                    onClick={(e) => goToShow(e, evt.path)}
+                    className="group/item flex items-start gap-2 xl:gap-3.5 p-1 xl:p-3 rounded-xl bg-[#090605]/80 border border-white/5 hover:bg-[#0b0807]/90 hover:border-white/10 transition-all duration-200 cursor-pointer"
                   >
                     <div className="w-16 xl:w-20 shrink-0">
                       <div className="text-[10px] xl:text-xs font-mono font-bold uppercase" style={{ color: showColor }}>{evt.day}</div>
@@ -451,7 +469,7 @@ export default function TwitchSchedule({ twitchChannel, scheduledDaysText }: Twi
                         {evt.description}
                       </p>
                     </div>
-                  </div>
+                  </a>
                 );
               })}
             </div>
