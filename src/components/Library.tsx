@@ -40,7 +40,7 @@ export default function Library({ STATIONS }: { STATIONS: Station[] }) {
   const [failed, setFailed] = useState(false);
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(PAGE_SIZE);
-  const [requested, setRequested] = useState<Album | null>(null);
+  const [requested, setRequested] = useState<{ album: Album; track?: string } | null>(null);
   const [syncing, setSyncing] = useState(false);
   const [syncNote, setSyncNote] = useState("");
   const moreRef = useRef<HTMLDivElement>(null);
@@ -87,10 +87,11 @@ export default function Library({ STATIONS }: { STATIONS: Station[] }) {
     const words = q.split(/\s+/).filter(Boolean);
     const out: { album: Album; track?: string }[] = [];
     for (const album of albums) {
-      if (words.every((w) => album.haystack.includes(w))) out.push({ album });
-      else if (q.length >= 3 && album.trackText.includes(q)) {
-        out.push({ album, track: album.tracks.find((t) => normalize(t).includes(q)) });
-      }
+      // Look for the song even when the artist or album already matched ("Love Hurts" on the album Love Hurts).
+      const track = q.length >= 3 && album.trackText.includes(q)
+        ? album.tracks.find((t) => normalize(t) === q) ?? album.tracks.find((t) => normalize(t).includes(q))
+        : undefined;
+      if (track || words.every((w) => album.haystack.includes(w))) out.push({ album, track });
     }
     return out;
   }, [albums, deferredQuery]);
@@ -284,7 +285,7 @@ export default function Library({ STATIONS }: { STATIONS: Station[] }) {
               </p>
               <div className="mt-auto pt-2">
                 <button
-                  onClick={() => setRequested(album)}
+                  onClick={() => setRequested({ album, track })}
                   aria-label={`Request ${album.title} by ${album.artist}`}
                   className="w-full rounded-full border border-[#d7b158]/30 py-1.5 text-[9px] font-mono uppercase tracking-[0.18em] text-[#d7b158] hover:bg-[#d7b158] hover:text-[#120e0b] transition-colors"
                 >
@@ -315,9 +316,10 @@ export default function Library({ STATIONS }: { STATIONS: Station[] }) {
             </a>
             <p className="text-sm text-neutral-400 leading-relaxed">Leave a message and ask for:</p>
             <p className="text-sm leading-relaxed select-text">
-              <strong>{requested.artist}</strong>
+              {requested.track && <strong className="block text-lg text-[#d7b158] capitalize">♪ {requested.track}</strong>}
+              <strong>{requested.album.artist}</strong>
               <br />
-              {requested.title}
+              {requested.album.title}
             </p>
           </div>
         </div>
