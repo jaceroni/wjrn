@@ -339,6 +339,14 @@ The next show's logo (white, 6% opacity, painted on a canvas) bounces DVD-style 
 
 ---
 
+## Small decisions from 2026-12-22
+- **Library search** lives in `src/utils/librarySearch.ts`: artist, album, song or any mix ("pink floyd money"). The request box shows the matched song. Search-box clear X is gold (`index.css`); no stock browser colors on alerts/controls.
+- Homepage crate is a link to `/library` (press-and-spring on click; drag still tilts). Its source art is `_resources/wjrn-home-crate-1a.png` (copy into `src/assets/images/`).
+- **Paragraph style:** homepage and station intros are `text-neutral-400`, regular weight, `leading-[1.75]` (home 17/19px, station 15/17px with left border). Jace rejected the brighter off-white for paragraphs.
+- **Station intros are Jace's own wording.** Don't rewrite them; Jace rejected Claude-written ones.
+
+---
+
 ## Social share image
 `public/assets/images/wjrn-thumbnail.jpg` — referenced in `index.html` OG/Twitter meta tags. To update: replace the file, run `deploy.sh`. No code changes needed.
 
