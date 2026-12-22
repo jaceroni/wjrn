@@ -96,7 +96,7 @@ const STATION_CONFIGS: { [key: string]: StationConfig } = {
     name: "THE ROCK GARDEN",
     genres: ["CLASSIC ROCK", "FUNK", "BLUES", "JAZZ"],
     description:
-      "Somewhere past the city limits, a wolf is howling into a microphone and the needle just dropped on a record that crackles before it swings. That's the room you're in — the songs that raised you sitting right beside the ones that slipped past you, every one of them pulled from a crate and played loud enough to feel in your chest. You'll come for the nostalgia and leave with a list of records to hunt for. 💚 Live every Tuesday at 7 PM Pacific.",
+      "Somewhere out there, a wolf is howling at the moon while the needle rides the groove. That's the garden, baby — full of the joints that raised us, sitting right beside the ones that slipped past, every one of them pulled from a crate and played loud enough to feel in your chest. You'll come for the nostalgia and leave with a list to hunt for. 💚 Live every Tuesday at 7 PM Pacific.",
     sensory: {
       soundsLike: "Dusty Wax",
       smellsLike: "Leather & Tobacco",
