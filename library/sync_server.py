@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Library page's "Sync library" button: POST /library/sync runs the same change check cron does.
+"""The Library page's "Sync library" button: POST /library/sync runs feed.py's change check (the only time it runs).
 
 Public, so it takes no input at all and checks CrateView at most once per COOLDOWN however often it is pressed.
 Listens on 127.0.0.1 only; nginx proxies to it. Runs as the wjrn-library-sync systemd service.

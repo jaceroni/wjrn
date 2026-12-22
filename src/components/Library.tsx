@@ -6,7 +6,7 @@ import { usePlayer } from "../context/PlayerContext";
 import wjrnLogoLight from "../assets/images/wjrn-logo-light.svg";
 import wjrnTileBg from "../assets/images/wjrn-tile-bg-1a.png";
 
-// Written every 10 minutes (only when CrateView changes) by library/feed.py on the server.
+// Written by library/feed.py on the server, only when someone presses "Sync library".
 const DATA_URL = import.meta.env.DEV
   ? "https://radio.jacewonmusic.com/library/data/library.json"
   : "/library/data/library.json";

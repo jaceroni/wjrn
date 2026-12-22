@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """WJRN Library feed: CrateView's public JSON -> one compact library.json for /library.
 
-Cron runs this every 10 minutes. Each source file is requested with If-None-Match / If-Modified-Since, so an unchanged
+Runs only when someone presses "Sync library" (sync_server.py); there is no schedule. Each source file is requested with If-None-Match / If-Modified-Since, so an unchanged
 file costs one empty "304 Not Modified" reply and nothing is rebuilt. Read-only towards mycrateview.com.
 CrateView's track-index.json lags behind the collection, so for any release it doesn't cover, the release's own file
-(releases/<id>.json) is read once and its titles kept. At most MAX_RELEASES per run; a missing file is retried later.
+(releases/<id>.json) is read once and its titles kept. At most MAX_RELEASES per run; missing files are asked for
+again on a later run, after any never-tried ones.
 On any error, or a suspiciously shrunken collection, the last published library.json is left untouched.
 
 Usage: feed.py            sync (rebuild only if a source changed)
@@ -18,7 +19,6 @@ STATE_DIR = os.environ.get("WJRN_LIBRARY_STATE", "/var/lib/wjrn-library")
 OUT_DIR = os.environ.get("WJRN_LIBRARY_OUT", "/var/www/wjrn-library-data")
 SHRINK_GUARD = 0.5
 MAX_RELEASES = 100          # per run, so a big backlog is spread over several runs
-RETRY_AFTER = 6 * 3600      # how long before asking again for a release file that wasn't there
 
 
 def log(msg):
@@ -63,9 +63,9 @@ def fill_tracks(collection, index):
     extra = read_state("release-tracks.json", {})
     missed = read_state("release-missed.json", {})
     now = time.time()
-    due = [i for i in collection["items"] if i["release_id"] not in covered and str(i["release_id"]) not in extra
-           and now - missed.get(str(i["release_id"]), 0) >= RETRY_AFTER]
+    due = [i for i in collection["items"] if i["release_id"] not in covered and str(i["release_id"]) not in extra]
     due.sort(key=lambda i: i.get("date_added") or "", reverse=True)      # newest records first
+    due.sort(key=lambda i: missed.get(str(i["release_id"]), 0))          # never-tried before previously missing
     found, errors, tried = 0, 0, set()
     for item in due:
         rid = str(item["release_id"])
@@ -174,7 +174,7 @@ def sync(force=False):
 
 
 def locked_sync(force=False):
-    """sync() with a file lock, so cron and the button never rebuild at the same time."""
+    """sync() with a file lock, so a manual run and the button never rebuild at the same time."""
     with open(os.path.join(STATE_DIR, "lock"), "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         return sync(force)
