@@ -12,7 +12,7 @@ import { navigate } from "../navigate";
 import { usePlayer } from "../context/PlayerContext";
 import TwitchSchedule from "./TwitchScheduleRetro";
 import StationCardVisualizer from "./StationCardVisualizer";
-import HeroQuote from "./HeroQuote";
+// import HeroQuote from "./HeroQuote"; // hidden 2026-12-22, see the commented <HeroQuote /> below
 import wjrnLogoLight from "../assets/images/wjrn-logo-light.svg";
 import wjrnTileBg from "../assets/images/wjrn-tile-bg-1a.png";
 import defaultArt from "../assets/images/jacewon-thumbnail.jpg";
@@ -468,8 +468,9 @@ export default function NebulaHomepage({
       <div className="w-full h-px bg-gradient-to-r from-transparent via-white to-transparent opacity-20 max-w-7xl mx-auto" />
       </div>
 
-      {/* Hero Quote — rotating artist spotlight, sits above the vintage player embed */}
-      <HeroQuote />
+      {/* Hero Quote — rotating artist spotlight. HIDDEN 2026-12-22 (Jace: not needed for now).
+          HeroQuote.tsx is untouched; to bring it back, uncomment the import at the top and this line. */}
+      {/* <HeroQuote /> */}
 
       {/* 3. Hero — Vintage Receiver Player Embed — hidden on mobile, the controls
           are too small to interact with reliably at that size; fine from md/tablet up.
