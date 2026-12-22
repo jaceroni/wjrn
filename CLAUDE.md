@@ -319,6 +319,11 @@ Receiver embedded on the homepage → `/player/` (full page load, so homepage au
 
 ---
 
+## VCR Easter egg on the live room (2026-12-22)
+Clicking the VCR in `/live-stream/` (also shown at `/live`) plays Skywave's 7 tapes on the TV, with static, hiss and a CH number; the click after the last ejects. `public/live-stream/vhs.js` is a copy of Skywave's module (only `glassSize()` differs); tape list and wiring are inline in `index.html`. **A live show always wins** (Twitch ONLINE or `/live/status.json`): the tape is ejected and the VCR disabled. On `/live` the radio pauses while a tape is in. Room mode only, so not on phones or the pop-out. **Lamp:** a click anywhere outside the TV (not on a button) turns the lamp off/on (`lamp.js` + `wjrn-room-lamp-off.webp`, both copied from Skywave; same room picture).
+
+---
+
 ## Social share image
 `public/assets/images/wjrn-thumbnail.jpg` — referenced in `index.html` OG/Twitter meta tags. To update: replace the file, run `deploy.sh`. No code changes needed.
 

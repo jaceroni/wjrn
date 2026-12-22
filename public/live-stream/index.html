@@ -107,6 +107,33 @@ html, body {
   0%   { offset-distance: 0%; transform: scale(1) rotate(var(--rot-start, 0deg)); opacity: var(--op-start, 0.16); }
   100% { offset-distance: 100%; transform: scale(var(--end-scale, 1.3)) scaleX(var(--end-scale-x, 1.15)) scaleY(var(--end-scale-y, 1.6)) rotate(var(--rot-end, 0deg)); opacity: 0; }
 }
+/* ── The VCR Easter egg (vhs.js, from Skywave): click the VCR to play tapes on the TV while nothing is live. ── */
+#vcr-hit { position: absolute; left: 722px; top: 770px; width: 493px; height: 80px; z-index: 4; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#vcr-hit:focus-visible { outline: 2px solid #d7b158; outline-offset: 2px; }
+#vcr-hit:disabled { cursor: default; }
+.cond-vhs { position: absolute; inset: 0; z-index: 2; background: #000; overflow: hidden; }
+.cond-vhs[hidden] { display: none; }
+.cond-vhs-frame { position: absolute; inset: 0; overflow: hidden; }
+.cond-vhs-box { position: absolute; left: 0; top: 0; width: var(--cond-vhs-w, 960px); height: var(--cond-vhs-h, 540px); overflow: hidden; transform-origin: 0 0; transform: scale(var(--cond-vhs-sx, 1), var(--cond-vhs-sy, 1)); }
+.cond-vhs-box iframe { position: absolute; left: 0; top: calc(var(--cond-vhs-bar, 80px) * -1); width: 100%; height: calc(100% + var(--cond-vhs-bar, 80px) * 2); border: 0; }
+.cond-vhs.is-playing .cond-vhs-box iframe { pointer-events: none; }
+.cond-vhs.is-playing { cursor: pointer; }
+.cond-vhs-static { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; display: block; pointer-events: none; image-rendering: pixelated; opacity: 0; }
+.cond-vhs-static.is-on { opacity: 1; }
+.cond-vhs-static.is-on.is-fading { opacity: 0; transition: opacity var(--cond-vhs-fade, 300ms) ease-out; }
+.cond-vhs-osd { position: absolute; top: 8%; right: 8%; z-index: 1; font: 700 42px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0.08em; color: #68a818; text-shadow: 0 0 6px rgba(150,225,45,0.8), 0 0 2px #000; opacity: 0; pointer-events: none; }
+.cond-vhs-osd.is-on { opacity: 1; }
+.cond-vhs-scan { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(7,3,11,0.22) 0, rgba(7,3,11,0.22) 2px, transparent 2px, transparent 5px); }
+
+/* ── Lamp off (lamp.js, from Skywave): a click anywhere on the room outside the TV. The same room with the lamp out
+   fades in over the lit one, and our TV frame dims with it. The screen itself stays bright. ── */
+#lamp-off { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 320ms ease-out; }
+#frame, #cig-smoke { transition: filter 320ms ease-out, opacity 320ms ease-out; }
+#scene.is-lamp-off #lamp-off { opacity: 1; transition-duration: 180ms; }
+#scene.is-lamp-off #frame { filter: brightness(0.38) saturate(0.7); transition-duration: 180ms; }
+#scene.is-lamp-off #cig-smoke { opacity: 0.4; transition-duration: 180ms; }
+#scene.popout-mode #lamp-off { display: none; }
+
 /* Embed mode (?embed=true): shown inside the site's /live page, under the site menu. */
 html.embed body, html.embed, html.embed #scene.popout-mode { background: transparent !important; }
 @media (max-width: 767px) { html.embed #countdown .label { font-size: 40px; } html.embed #countdown .time { font-size: 112px; } }
@@ -116,12 +143,19 @@ html.embed body, html.embed, html.embed #scene.popout-mode { background: transpa
 <body oncontextmenu="return false;">
 <div id="scaler">
   <div id="scene">
+    <img id="lamp-off" src="./wjrn-room-lamp-off.webp" alt="" aria-hidden="true">
     <div id="tv">
       <div id="screen">
         <div id="embed"></div>
         <div id="countdown">
           <div class="label">The next live stream is in:</div>
           <div class="time" id="countdown-time"></div>
+        </div>
+        <div class="cond-vhs" id="vhs" hidden>
+          <div class="cond-vhs-frame" id="vhs-frame"></div>
+          <canvas class="cond-vhs-static" id="vhs-static" aria-hidden="true"></canvas>
+          <div class="cond-vhs-osd" id="vhs-osd" aria-hidden="true"></div>
+          <div class="cond-vhs-scan" aria-hidden="true"></div>
         </div>
       </div>
       <button id="mute-btn" type="button" aria-label="Unmute the stream"></button>
@@ -131,6 +165,7 @@ html.embed body, html.embed, html.embed #scene.popout-mode { background: transpa
       <a class="cta" id="cta-logo" href="/" aria-label="Back to WJRN Radio" style="left:560px;top:741px;width:163px;height:39px"></a>
       <a class="cta" id="cta-follow" href="https://www.instagram.com/jacewonmusic/" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram" style="left:1021px;top:741px;width:156px;height:39px"></a>
     </div>
+    <button id="vcr-hit" class="backdrop-fx" type="button"></button>
     <div id="vcr-clock" class="backdrop-fx" aria-hidden="true"></div>
     <div id="cig-smoke" class="backdrop-fx" aria-hidden="true"></div>
   </div>
@@ -244,6 +279,7 @@ setInterval(tick, 1000);
 // player while the channel is offline.
 function setLive(live) {
   isLive = live;
+  window.dispatchEvent(new CustomEvent('wjrn-twitch', { detail: live }));
   document.getElementById('countdown').classList.toggle('hidden', live);
   updateMuteButton();
 }
@@ -424,6 +460,68 @@ function scaleScene() {
 if (isPopout) document.getElementById('scene').classList.add('popout-mode');
 window.addEventListener('resize', scaleScene);
 scaleScene();
+</script>
+<script type="module">
+// The VCR Easter egg. A live show always wins: it ejects the tape and locks the VCR. "Live" is either signal:
+// the Twitch player's ONLINE event, or the server's own relay status (/live/status.json).
+import { initVhs } from './vhs.js';
+import { initLamp } from './lamp.js';
+
+var hit = document.getElementById('vcr-hit');
+var inSite = new URLSearchParams(location.search).get('embed') === 'true' && window.parent !== window;
+var twitchLive = false, relayLive = false, ejectedByShow = false, audioCtx = null;
+function tellSite(playing, resume) {
+  if (inSite) window.parent.postMessage({ source: 'wjrn-live', type: 'tape', playing: playing, resume: resume }, location.origin);
+}
+
+function sound() {
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if (!audioCtx && AC) audioCtx = new AC();
+  return audioCtx;
+}
+
+// The lamp. `tv` is our frame's box in room pixels (1280x825 drawn at 0.766 from 471,102): clicks there are not the lamp.
+if (new URLSearchParams(location.search).get('popout') !== 'true') {
+  initLamp(document.getElementById('scene'), null, {
+    cfg: { click: { gain: 0.22, snapMs: 5, snapHz: 2600, bodyMs: 28, bodyHz: 1100, bodyGain: 0.9, settleDelayMs: 38, settleGain: 0.5 } },
+    audioContext: sound, doc: document, tv: { x: 471, y: 102, w: 980, h: 632 }, size: { width: 1920, height: 1080 }
+  });
+}
+
+var vcr = initVhs({
+  doc: document, win: window, hit: hit, layer: document.getElementById('vhs'), frame: document.getElementById('vhs-frame'),
+  statics: document.getElementById('vhs-static'), osd: document.getElementById('vhs-osd'),
+  // The same tapes, in the same order, with the same shapes and start points as Skywave.
+  tapes: ['V01Dv_TcxTI', 'Sp55KLvsXD0', '6inhsezygkk', 'dZIFllFBGFg', 'sSdhJSa0QwA', 'wL2xAvdVL1Y', 'Rxm13DpWGf8'],
+  aspects: { 'V01Dv_TcxTI': 4 / 3, 'Sp55KLvsXD0': 16 / 9, '6inhsezygkk': 16 / 9, 'dZIFllFBGFg': 16 / 9, 'sSdhJSa0QwA': 4 / 3, 'wL2xAvdVL1Y': 4 / 3, 'Rxm13DpWGf8': 4 / 3 },
+  times: { 'V01Dv_TcxTI': { start: 2 }, 'dZIFllFBGFg': { start: 13 }, 'sSdhJSa0QwA': { start: 12 }, 'wL2xAvdVL1Y': { start: 6 } },
+  osdConfig: { ms: 2200, label: 'CH' }, screen: { w: 1038, h: 598 }, width: 960, bar: 80,
+  noise: { ms: 700, fadeMs: 700, maxMs: 7000, sound: 0.1 },
+  audioContext: sound,
+  stopMusic: function () { tellSite(true, false); },
+  resumeMusic: function () { tellSite(false, !ejectedByShow); }
+});
+
+function update() {
+  var live = twitchLive || relayLive;
+  hit.disabled = live;
+  if (live && vcr.playing()) { ejectedByShow = true; vcr.eject(); ejectedByShow = false; }
+}
+window.addEventListener('wjrn-twitch', function (e) { twitchLive = e.detail; update(); });
+function pollRelay() {
+  fetch('/live/status.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (s) { relayLive = s.live === true; update(); })
+    .catch(function () {});
+}
+pollRelay();
+setInterval(pollRelay, 15000);
+
+// The site asks for the tape out when someone starts the radio, so the two never play over each other.
+window.addEventListener('message', function (e) {
+  if (e.origin !== location.origin || !e.data || e.data.source !== 'wjrn-app' || e.data.type !== 'eject' || !vcr.playing()) return;
+  ejectedByShow = true; vcr.eject(); ejectedByShow = false;
+});
 </script>
 </body>
 </html>
