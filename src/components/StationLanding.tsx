@@ -96,7 +96,7 @@ const STATION_CONFIGS: { [key: string]: StationConfig } = {
     name: "THE ROCK GARDEN",
     genres: ["CLASSIC ROCK", "FUNK", "BLUES", "JAZZ"],
     description:
-      "Where the groove was born, the funk was forged, and every sample we love found its soul. This is The Rock Garden — an all-vinyl experience broadcasted live every Tuesday at 7PM Pacific.",
+      "Fuzz guitar, greasy organ, and a bass line with dirt under its nails. The Rock Garden digs up classic rock, funk, blues and jazz, from the giants to the ones that got buried, and spins all of it on vinyl. Bring a shovel. Live Tuesdays at 7PM Pacific.",
     sensory: {
       soundsLike: "Dusty Wax",
       smellsLike: "Leather & Tobacco",
@@ -152,7 +152,7 @@ const STATION_CONFIGS: { [key: string]: StationConfig } = {
     name: "BRIDGE CITY HANG SUITE",
     genres: ["GROWNFOLK R&B", "SOUL", "ELECTRONICA"],
     description:
-      "Late nights, afterhours, deep cuts, and all the classics that make you feel some sort of way. Sometimes uptempo, sometimes a slow burn...either, always a vibe. Bridge City Hang Suite is grown-folk R&B at its purest — curated for the after-hours crowd, live every Wednesday at 7PM Pacific.",
+      "The neon's on, the lights are low, and somebody's looking at you like they already know. Bridge City Hang Suite is grown folk R&B, soul and electronica, with grown folk conversation to match. We flirt, we talk shit, and it gets hot in here. Slide in close, tribe. Live Wednesdays at 7PM Pacific.",
     sensory: {
       soundsLike: "A Panther in Heat",
       smellsLike: "Nag Champa & Cognac",
@@ -208,7 +208,7 @@ const STATION_CONFIGS: { [key: string]: StationConfig } = {
     name: "THE GOLDEN BOOMBOX",
     genres: ["GOLDEN ERA HIP-HOP", "FUTURE CLASSICS"],
     description:
-      "From Queensbridge to Compton, from '88 to now — The Golden Boombox runs the full spectrum of real hip-hop, no features required. Live every Thursday at 7PM Pacific.",
+      "The beat drops, the DJ cuts it up, and the MC better have something to say. Golden Boombox Sessions is golden era and future classic hip-hop: anthems, storytellers, freestyles, old shit you know by heart and new shit you're about to. No frills. Live Thursdays at 7PM Pacific.",
     sensory: {
       soundsLike: "College Radio",
       smellsLike: "Blacktop & Cardboard",
