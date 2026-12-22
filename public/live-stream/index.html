@@ -75,6 +75,9 @@ html, body {
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 #countdown.hidden { display: none; }
+/* The next show's logo, drifting around behind the countdown like an idle DVD player's. */
+#countdown .label, #countdown .time { position: relative; z-index: 1; }
+#dvd-logo { position: absolute; left: 0; top: 0; width: 250px; height: auto; opacity: 0.1; filter: brightness(0) invert(1); pointer-events: none; will-change: transform; }
 #countdown .label { font-size: 17px; letter-spacing: 0.1em; text-transform: uppercase; color: #a3a3a3; margin-bottom: 14px; }
 #countdown .time { font-size: 72px; font-weight: 700; letter-spacing: -0.02em; color: #d7b158; font-variant-numeric: tabular-nums; }
 #frame { position: absolute; left: 0; top: 0; width: 1280px; height: 825px; z-index: 1; pointer-events: none; display: block; }
@@ -148,6 +151,7 @@ html.embed body, html.embed, html.embed #scene.popout-mode { background: transpa
       <div id="screen">
         <div id="embed"></div>
         <div id="countdown">
+          <img id="dvd-logo" alt="" aria-hidden="true">
           <div class="label">The next live stream is in:</div>
           <div class="time" id="countdown-time"></div>
         </div>
@@ -259,8 +263,10 @@ var requestedStation = params.get('station');
 function tick() {
   var now = new Date();
   // Channel-wide page: count down to the soonest show of any station (like the homepage card).
-  var minMs = Infinity;
-  SHOWS.forEach(function (s) { minMs = Math.min(minMs, msUntilNextShow(s.weekday, now)); });
+  var minMs = Infinity, next = null;
+  SHOWS.forEach(function (s) { var ms = msUntilNextShow(s.weekday, now); if (ms < minMs) { minMs = ms; next = s; } });
+  var logo = document.getElementById('dvd-logo'), src = next && './logo-' + next.station + '.svg';
+  if (src && logo.getAttribute('src') !== src) logo.setAttribute('src', src);
   document.getElementById('countdown-time').textContent = formatCountdown(minMs);
 
   // Instagram CTA: while live it follows the show actually on air (weekday rule); otherwise
@@ -271,6 +277,30 @@ function tick() {
 }
 tick();
 setInterval(tick, 1000);
+
+// ── BOUNCING LOGO ─────────────────────────────────────────────────────────────
+// Native screen pixels. INSET keeps the bounce clear of the bezel's soft shadow, so corner hits can be seen.
+(function () {
+  var logo = document.getElementById('dvd-logo'), box = document.getElementById('countdown');
+  var INSET = 28, x = 80, y = 60, vx = 68, vy = 52, last = 0;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function step(now) {
+    var dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+    last = now;
+    var maxX = box.offsetWidth - logo.offsetWidth - INSET, maxY = box.offsetHeight - logo.offsetHeight - INSET;
+    if (logo.offsetHeight && maxX > INSET && maxY > INSET) {
+      if (still) { x = (maxX + INSET) / 2; y = (maxY + INSET) / 2; }
+      else {
+        x += vx * dt; y += vy * dt;
+        if (x <= INSET) { x = INSET; vx = Math.abs(vx); } else if (x >= maxX) { x = maxX; vx = -Math.abs(vx); }
+        if (y <= INSET) { y = INSET; vy = Math.abs(vy); } else if (y >= maxY) { y = maxY; vy = -Math.abs(vy); }
+      }
+      logo.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+    }
+    window.requestAnimationFrame(step);
+  }
+  window.requestAnimationFrame(step);
+})();
 
 // ── TWITCH EMBED ──────────────────────────────────────────────────────────────
 // Same approach as the homepage Twitch card: official Embed SDK, visible + autoplaying + muted,

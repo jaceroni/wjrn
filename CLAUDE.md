@@ -324,6 +324,11 @@ Clicking the VCR in `/live-stream/` (also shown at `/live`) plays Skywave's 7 ta
 
 ---
 
+## Bouncing show logo (live room countdown, 2026-12-22)
+The next show's logo (white, 10% opacity) bounces DVD-style behind the countdown in `/live-stream/` (and `/live`). Files `public/live-stream/logo-<stationId>.svg` are copies of `_resources/Logos/*-single-color.svg`. Only that countdown, not the station-page TVs.
+
+---
+
 ## Social share image
 `public/assets/images/wjrn-thumbnail.jpg` — referenced in `index.html` OG/Twitter meta tags. To update: replace the file, run `deploy.sh`. No code changes needed.
 
