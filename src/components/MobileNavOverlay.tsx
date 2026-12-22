@@ -92,6 +92,16 @@ export default function MobileNavOverlay({ STATIONS }: Props) {
           ))}
         </span>
         <a
+          href="/library"
+          onClick={(e: React.MouseEvent) => {
+            e.preventDefault();
+            go("/library");
+          }}
+          className="text-2xl text-[#f3ede2]/85 hover:text-[#d7b158] transition-colors"
+        >
+          Library
+        </a>
+        <a
           href="/about"
           onClick={(e: React.MouseEvent) => {
             e.preventDefault();

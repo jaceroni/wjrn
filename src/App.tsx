@@ -3,6 +3,7 @@ import ReactDOM from "react-dom";
 import AppRetro, { STATIONS } from "./AppRetro";
 import StationLanding from "./components/StationLanding";
 import AboutWjrn from "./components/AboutWjrn";
+import Library from "./components/Library";
 import Privacy from "./components/Privacy";
 import Terms from "./components/Terms";
 import { PlayerProvider } from "./context/PlayerContext";
@@ -22,6 +23,7 @@ type ViewState =
   | { type: "retro" }
   | { type: "station"; stationId: string }
   | { type: "about" }
+  | { type: "library" }
   | { type: "privacy" }
   | { type: "terms" };
 
@@ -29,6 +31,7 @@ function resolveView(): ViewState {
   if (typeof window === "undefined") return { type: "retro" };
   const path = window.location.pathname;
   if (path.startsWith("/about")) return { type: "about" };
+  if (path.startsWith("/library")) return { type: "library" };
   if (path.startsWith("/privacy")) return { type: "privacy" };
   if (path.startsWith("/terms")) return { type: "terms" };
   for (const [slug, id] of Object.entries(SLUG_TO_STATION)) {
@@ -126,6 +129,7 @@ export default function App() {
         <StationLanding stationId={(view as { type: "station"; stationId: string }).stationId} />
       )}
       {view.type === "about" && <AboutWjrn STATIONS={STATIONS} />}
+      {view.type === "library" && <Library STATIONS={STATIONS} />}
       {view.type === "privacy" && <Privacy STATIONS={STATIONS} />}
       {view.type === "terms" && <Terms STATIONS={STATIONS} />}
       {view.type === "retro" && <AppRetro />}

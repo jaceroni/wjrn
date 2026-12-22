@@ -526,6 +526,18 @@ export default function StationLanding({ stationId }: StationLandingProps) {
 
           <span className="text-[var(--nav-accent)] text-[30px] leading-none">&middot;</span>
           <a
+            href="/library"
+            onClick={(e: React.MouseEvent) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
+              e.preventDefault();
+              navigate("/library");
+            }}
+            className="text-[#f3ede2]/80 hover:text-[var(--nav-accent)] transition-colors"
+          >
+            Library
+          </a>
+          <span className="text-[var(--nav-accent)] text-[30px] leading-none">&middot;</span>
+          <a
             href="/about"
             onClick={(e: React.MouseEvent) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;

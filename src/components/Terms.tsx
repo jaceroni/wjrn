@@ -189,6 +189,18 @@ export default function Terms({ STATIONS }: TermsProps) {
               About
             </a>
             <span className="text-[#d7b158] text-[30px] leading-none">&middot;</span>
+            <a
+              href="/library"
+              onClick={(e: React.MouseEvent) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
+                e.preventDefault();
+                navigate("/library");
+              }}
+              className="text-[#f3ede2]/80 hover:text-[#d7b158] transition-colors"
+            >
+              Library
+            </a>
+            <span className="text-[#d7b158] text-[30px] leading-none">&middot;</span>
             <span className="text-[#d7b158]">Terms</span>
           </nav>
 

@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""WJRN Library feed: CrateView's public JSON -> one compact library.json for /library.
+
+Cron runs this every 10 minutes. Each source file is requested with If-None-Match / If-Modified-Since, so an unchanged
+file costs one empty "304 Not Modified" reply and nothing is rebuilt. Read-only towards mycrateview.com.
+On any error, or a suspiciously shrunken collection, the last published library.json is left untouched.
+
+Usage: feed.py            sync (rebuild only if a source changed)
+       feed.py --force    download everything and rebuild
+"""
+import argparse, fcntl, gzip, json, os, re, sys, tempfile, time, urllib.error, urllib.request
+
+BASE = os.environ.get("WJRN_LIBRARY_SOURCE", "https://www.mycrateview.com/wp-content/uploads/crateview")
+SOURCES = ("collection", "folders", "track-index")
+STATE_DIR = os.environ.get("WJRN_LIBRARY_STATE", "/var/lib/wjrn-library")
+OUT_DIR = os.environ.get("WJRN_LIBRARY_OUT", "/var/www/wjrn-library-data")
+SHRINK_GUARD = 0.5
+
+
+def log(msg):
+    print(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} {msg}", flush=True)
+
+
+def atomic_write(path, data):
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".tmp-")
+    with os.fdopen(fd, "wb") as f:
+        f.write(data)
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, path)
+
+
+def fetch(name, known):
+    """Returns (bytes, validators), or (None, known) when the server says nothing changed."""
+    headers = {"User-Agent": "wjrn-library-feed/1"}
+    if known.get("etag"):
+        headers["If-None-Match"] = known["etag"]
+    if known.get("modified"):
+        headers["If-Modified-Since"] = known["modified"]
+    try:
+        with urllib.request.urlopen(urllib.request.Request(f"{BASE}/{name}.json", headers=headers), timeout=60) as r:
+            return r.read(), {"etag": r.headers.get("ETag"), "modified": r.headers.get("Last-Modified")}
+    except urllib.error.HTTPError as e:
+        if e.code == 304:
+            return None, known
+        raise
+
+
+def build(collection, folders, tracks):
+    names = {f["id"]: f["name"] for f in folders["folders"] if f["id"] != 0}
+    by_release = {}
+    for title, entries in tracks.items():
+        for entry in entries:
+            by_release.setdefault(entry["release_id"], []).append(title)
+
+    shelves = sorted(set(names.values()) | {"Uncategorized"})
+    albums, seen = [], set()
+    for item in collection["items"]:
+        rid = item["release_id"]
+        if rid in seen:          # duplicate copies of one release
+            continue
+        seen.add(rid)
+        artist = re.sub(r"\s\(\d+\)$", "", item.get("artist") or "Unknown Artist")   # Discogs "America (2)"
+        albums.append([
+            rid, artist, item.get("title") or "Untitled", item.get("year") or 0,
+            shelves.index(names.get(item.get("folder_id"), "Uncategorized")),
+            item.get("thumb") or "", "\n".join(by_release.get(rid, [])),
+        ])
+    albums.sort(key=lambda a: (re.sub(r"^the ", "", a[1].lower()), a[3], a[2].lower()))
+    return {"shelves": shelves, "albums": albums}
+
+
+def published_count():
+    try:
+        with open(os.path.join(OUT_DIR, "library.json"), "rb") as f:
+            return len(json.load(f)["albums"])
+    except (OSError, ValueError, KeyError):
+        return 0
+
+
+def sync(force=False):
+    state_path = os.path.join(STATE_DIR, "state.json")
+    state = {}
+    if not force:
+        try:
+            with open(state_path) as f:
+                state = json.load(f)
+        except (OSError, ValueError):
+            pass
+
+    have_all = os.path.exists(os.path.join(OUT_DIR, "library.json")) and all(
+        os.path.exists(os.path.join(STATE_DIR, f"{n}.json")) for n in SOURCES)
+    fetched, new_state = {}, {}
+    for name in SOURCES:
+        body, new_state[name] = fetch(name, state.get(name, {}) if have_all else {})
+        if body is not None:
+            fetched[name] = body
+    if not fetched:
+        return False            # nothing changed: stay quiet, this is the usual case
+
+    data = {}
+    for name in SOURCES:
+        if name in fetched:
+            data[name] = json.loads(fetched[name])
+        else:
+            with open(os.path.join(STATE_DIR, f"{name}.json"), "rb") as f:
+                data[name] = json.load(f)
+
+    library = build(data["collection"], data["folders"], data["track-index"])
+    count, previous = len(library["albums"]), published_count()
+    if count == 0 or count < previous * SHRINK_GUARD:
+        raise ValueError(f"refusing to publish {count} albums over {previous} (use --force after deleting library.json if intended)")
+
+    blob = json.dumps(library, ensure_ascii=False, separators=(",", ":")).encode()
+    atomic_write(os.path.join(OUT_DIR, "library.json.gz"), gzip.compress(blob, 9))
+    atomic_write(os.path.join(OUT_DIR, "library.json"), blob)
+    # Remember the sources only after a successful publish, so a failed run is retried in full.
+    for name, body in fetched.items():
+        atomic_write(os.path.join(STATE_DIR, f"{name}.json"), body)
+    atomic_write(state_path, json.dumps(new_state).encode())
+    log(f"published {count} albums (was {previous}); changed: {', '.join(fetched)}")
+    return True
+
+
+if __name__ == "__main__":
+    args = argparse.ArgumentParser()
+    args.add_argument("--force", action="store_true")
+    opts = args.parse_args()
+    os.makedirs(STATE_DIR, exist_ok=True)
+    os.makedirs(OUT_DIR, exist_ok=True)
+    lock = open(os.path.join(STATE_DIR, "lock"), "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        sys.exit(0)
+    try:
+        sync(opts.force)
+    except Exception as e:
+        log(f"ERROR, keeping last good library: {e}")
+        sys.exit(1)
