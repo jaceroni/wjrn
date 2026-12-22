@@ -50,6 +50,16 @@ put("collection", {"items": [album(1)]}, 4000)
 assert run().returncode == 1 and len(albums()) == 3, "shrink guard"
 put("collection", {"items": [album(1), album(2), album(3), album(4)]}, 5000)
 assert run().returncode == 0 and len(albums()) == 4, "recovers"
+# the button: same check, rate limited
+os.environ.update(env, WJRN_LIBRARY_COOLDOWN="3600")
+sys.path.insert(0, HERE)
+sys.dont_write_bytecode = True
+import sync_server
+put("collection", {"items": [album(n) for n in range(1, 6)]}, 6000)
+assert sync_server.check() == {"ok": True} and len(albums()) == 5, "button picks up a change"
+put("collection", {"items": [album(n) for n in range(1, 7)]}, 7000)
+sync_server.check()
+assert len(albums()) == 5, "a second press inside the cooldown does not hit the source"
 server.shutdown()
 for d in (src, state, out):
     shutil.rmtree(d)

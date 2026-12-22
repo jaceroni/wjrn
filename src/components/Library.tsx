@@ -1,5 +1,5 @@
-import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { Antenna, Menu, Phone, Search, X } from "lucide-react";
+import React, { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { Antenna, Menu, Phone, RefreshCw, Search, X } from "lucide-react";
 import { Station } from "../types";
 import { navigate } from "../navigate";
 import { usePlayer } from "../context/PlayerContext";
@@ -42,24 +42,44 @@ export default function Library({ STATIONS }: { STATIONS: Station[] }) {
   const [shelf, setShelf] = useState<number | null>(null);
   const [limit, setLimit] = useState(PAGE_SIZE);
   const [requested, setRequested] = useState<Album | null>(null);
+  const [syncing, setSyncing] = useState(false);
+  const [syncNote, setSyncNote] = useState("");
   const moreRef = useRef<HTMLDivElement>(null);
   const deferredQuery = useDeferredValue(query);
 
-  useEffect(() => {
-    // "no-cache" = always ask the server whether the file changed; an unchanged one is not downloaded again.
-    fetch(DATA_URL, { cache: "no-cache" })
-      .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
-      .then((data: LibraryData) => {
-        setShelves(data.shelves);
-        setAlbums(data.albums.map(([id, artist, title, year, shelfIdx, cover, tracks]) => ({
-          id, artist, title, year, shelf: shelfIdx, cover,
-          tracks: tracks ? tracks.split("\n") : [],
-          haystack: normalize(`${artist} ${title}`),
-          trackText: normalize(tracks),
-        })));
-      })
-      .catch(() => setFailed(true));
+  // "no-cache" = always ask the server whether the file changed; an unchanged one is not downloaded again.
+  const load = useCallback(async () => {
+    const r = await fetch(DATA_URL, { cache: "no-cache" });
+    if (!r.ok) throw new Error(String(r.status));
+    const data: LibraryData = await r.json();
+    setShelves(data.shelves);
+    setAlbums(data.albums.map(([id, artist, title, year, shelfIdx, cover, tracks]) => ({
+      id, artist, title, year, shelf: shelfIdx, cover,
+      tracks: tracks ? tracks.split("\n") : [],
+      haystack: normalize(`${artist} ${title}`),
+      trackText: normalize(tracks),
+    })));
+    return data.albums.length;
   }, []);
+
+  useEffect(() => { load().catch(() => setFailed(true)); }, [load]);
+
+  const syncLibrary = async () => {
+    setSyncing(true);
+    setSyncNote("");
+    const before = albums?.length ?? 0;
+    try {
+      const r = await fetch("/library/sync", { method: "POST" });
+      if (!r.ok || !(await r.json()).ok) throw new Error("sync failed");
+      const added = (await load()) - before;
+      setFailed(false);
+      setSyncNote(added > 0 ? `Updated: ${added.toLocaleString()} new ${added === 1 ? "record" : "records"}` : "Library is up to date");
+    } catch {
+      setSyncNote("Couldn't check right now. Try again shortly.");
+    } finally {
+      setSyncing(false);
+    }
+  };
 
   const shelfCounts = useMemo(() => {
     const counts: number[] = [];
@@ -249,6 +269,17 @@ export default function Library({ STATIONS }: { STATIONS: Station[] }) {
             <p aria-live="polite" className="text-center text-[10px] font-mono uppercase tracking-[0.2em] text-[#f3ede2]/60 mt-6">
               {results.length === 0 ? "No records match that search" : `${results.length.toLocaleString()} ${results.length === 1 ? "record" : "records"}`}
             </p>
+            <div className="flex flex-col items-center gap-2 mt-3">
+              <button
+                onClick={syncLibrary}
+                disabled={syncing}
+                className="flex items-center gap-2 rounded-full border border-[#d7b158]/30 px-4 py-1.5 text-[10px] font-mono uppercase tracking-[0.18em] text-[#d7b158] hover:bg-[#d7b158] hover:text-[#120e0b] transition-colors"
+              >
+                <RefreshCw className={`w-3 h-3 ${syncing ? "animate-spin" : ""}`} />
+                {syncing ? "Checking…" : "Sync library"}
+              </button>
+              <p aria-live="polite" className="min-h-4 text-[10px] font-mono uppercase tracking-[0.18em] text-[#f3ede2]/50">{syncNote}</p>
+            </div>
           </>
         )}
         {!albums && (

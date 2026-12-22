@@ -121,19 +121,21 @@ def sync(force=False):
     return True
 
 
+def locked_sync(force=False):
+    """sync() with a file lock, so cron and the button never rebuild at the same time."""
+    with open(os.path.join(STATE_DIR, "lock"), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return sync(force)
+
+
 if __name__ == "__main__":
     args = argparse.ArgumentParser()
     args.add_argument("--force", action="store_true")
     opts = args.parse_args()
     os.makedirs(STATE_DIR, exist_ok=True)
     os.makedirs(OUT_DIR, exist_ok=True)
-    lock = open(os.path.join(STATE_DIR, "lock"), "w")
     try:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except OSError:
-        sys.exit(0)
-    try:
-        sync(opts.force)
+        locked_sync(opts.force)
     except Exception as e:
         log(f"ERROR, keeping last good library: {e}")
         sys.exit(1)
