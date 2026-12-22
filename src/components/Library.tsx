@@ -287,7 +287,7 @@ export default function Library({ STATIONS }: { STATIONS: Station[] }) {
                 <button
                   onClick={() => setRequested({ album, track })}
                   aria-label={`Request ${album.title} by ${album.artist}`}
-                  className="w-full rounded-full border border-[#d7b158]/30 py-1.5 text-[9px] font-mono uppercase tracking-[0.18em] text-[#d7b158] hover:bg-[#d7b158] hover:text-[#120e0b] transition-colors"
+                  className="w-full rounded-full border border-[#d7b158]/30 pt-[7px] pb-[5px] text-[9px] font-mono uppercase tracking-[0.18em] text-[#d7b158] hover:bg-[#d7b158] hover:text-[#120e0b] transition-colors"
                 >
                   Request this
                 </button>
