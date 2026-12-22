@@ -246,17 +246,27 @@ export default function Library({ STATIONS }: { STATIONS: Station[] }) {
       </section>
 
       <section className="relative z-10 w-full max-w-7xl mx-auto -mt-[30px]">
+        <p className="text-center text-lg md:text-2xl font-extrabold font-display uppercase mb-4">
+          Looking for a song?
+        </p>
         <label className="flex items-center gap-3 w-full max-w-2xl mx-auto rounded-full border border-[#d7b158]/30 bg-[#0a0706] px-5 py-3">
           <Search className="w-4 h-4 text-[#d7b158] shrink-0" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search artist, album or song"
+            placeholder="Type a song, artist or album"
             aria-label="Search the library"
             className="w-full bg-transparent outline-none text-base text-[#f3ede2] placeholder:text-[#f3ede2]/40"
           />
         </label>
+        <p className="text-center text-sm text-neutral-400 leading-relaxed mt-3 max-w-xl mx-auto">
+          The covers below are albums. Type a song title to see which ones it's on. Try{" "}
+          <button onClick={() => setQuery("Love Hurts")} className="text-[#d7b158] underline underline-offset-4 hover:text-[#f3ede2]">
+            Love Hurts
+          </button>
+          .
+        </p>
 
         {albums && (
           <>
@@ -267,7 +277,7 @@ export default function Library({ STATIONS }: { STATIONS: Station[] }) {
               ) : null)}
             </div>
             <p aria-live="polite" className="text-center text-[10px] font-mono uppercase tracking-[0.2em] text-[#f3ede2]/60 mt-6">
-              {results.length === 0 ? "No records match that search" : `${results.length.toLocaleString()} ${results.length === 1 ? "record" : "records"}`}
+              {results.length === 0 ? "No albums match that search" : `${results.length.toLocaleString()} ${results.length === 1 ? "album" : "albums"}`}
             </p>
             <div className="flex flex-col items-center gap-2 mt-3">
               <button
