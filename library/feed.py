@@ -4,8 +4,8 @@
 Runs only when someone presses "Sync library" (sync_server.py); there is no schedule. Each source file is requested with If-None-Match / If-Modified-Since, so an unchanged
 file costs one empty "304 Not Modified" reply and nothing is rebuilt. Read-only towards mycrateview.com.
 CrateView's track-index.json lags behind the collection, so for any release it doesn't cover, the release's own file
-(releases/<id>.json) is read once and its titles kept. At most MAX_RELEASES per run; missing files are asked for
-again on a later run, after any never-tried ones.
+(releases/<id>.json) is read once and its titles kept. At most MAX_RELEASES per run; a missing file is asked for
+again only after one of the three source files has changed.
 On any error, or a suspiciously shrunken collection, the last published library.json is left untouched.
 
 Usage: feed.py            sync (rebuild only if a source changed)
@@ -57,13 +57,14 @@ def read_state(name, default):
         return default
 
 
-def fill_tracks(collection, index):
+def fill_tracks(collection, index, retry_missed):
     """Fetches titles for releases the track index misses. Returns ({release_id: [titles]}, found_new)."""
     covered = {e["release_id"] for entries in index.values() for e in entries}
     extra = read_state("release-tracks.json", {})
     missed = read_state("release-missed.json", {})
     now = time.time()
-    due = [i for i in collection["items"] if i["release_id"] not in covered and str(i["release_id"]) not in extra]
+    due = [i for i in collection["items"] if i["release_id"] not in covered and str(i["release_id"]) not in extra
+           and (retry_missed or str(i["release_id"]) not in missed)]
     due.sort(key=lambda i: i.get("date_added") or "", reverse=True)      # newest records first
     due.sort(key=lambda i: missed.get(str(i["release_id"]), 0))          # never-tried before previously missing
     found, errors, tried = 0, 0, set()
@@ -153,7 +154,7 @@ def sync(force=False):
             with open(os.path.join(STATE_DIR, f"{name}.json"), "rb") as f:
                 data[name] = json.load(f)
 
-    extra, found = fill_tracks(data["collection"], data["track-index"])
+    extra, found = fill_tracks(data["collection"], data["track-index"], retry_missed=bool(fetched))
     if not fetched and not found:
         return False            # nothing changed: stay quiet, this is the usual case
 

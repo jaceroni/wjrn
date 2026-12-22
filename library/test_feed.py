@@ -50,10 +50,13 @@ put("collection", {"items": [album(1)]}, 4000)
 assert run().returncode == 1 and len(albums()) == 3, "shrink guard"
 put("collection", {"items": [album(1), album(2), album(3), album(4)]}, 5000)
 assert run().returncode == 0 and len(albums()) == 4, "recovers"
+# (release 2 was missing on earlier runs, so an unchanged source must not ask for it again)
 # a record the track index doesn't know gets its titles from its own release file
 os.mkdir(os.path.join(src, "releases"))
 put("releases/2", {"tracklist": [{"type_": "heading", "title": "Side A"}, {"type_": "track", "title": "Brownstone"}]}, 1000)
-assert "album track lists added: 1" in run().stdout, "release file read even when no source changed"
+assert run().stdout == "", "a missing file is not re-asked while nothing has changed"
+put("folders", {"folders": [{"id": 0, "name": "All"}, {"id": 5, "name": "Rock"}]}, 8000)
+assert "album track lists added: 1" in run().stdout, "asked again once a source changes"
 assert [a[6] for a in albums() if a[0] == 2] == ["brownstone"], "song becomes searchable"
 assert run().stdout == "", "read once, not again"
 
