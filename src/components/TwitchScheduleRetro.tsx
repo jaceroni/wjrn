@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, type MouseEvent as ReactMouseEvent } from "react";
+import TapForSound from "./TapForSound";
 import { Tv, Calendar, ArrowRight } from "lucide-react";
 import twitchCardBg from "../assets/images/twitch-card-bg.png";
 import twitchCardBgKo from "../assets/images/twitch-card-bg-ko.png";
@@ -292,6 +293,7 @@ export default function TwitchSchedule({ twitchChannel, scheduledDaysText }: Twi
             className="absolute z-[2] pointer-events-none"
             style={{ left: MOBILE_SCREEN_WINDOW.left, top: MOBILE_SCREEN_WINDOW.top, width: MOBILE_SCREEN_WINDOW.width, height: MOBILE_SCREEN_WINDOW.height }}
           >
+            {isLiveActive && <TapForSound embedRef={embedRef} compact />}
             {!isLiveActive && (
               <div className="w-full h-full flex flex-col items-center justify-center text-center px-2">
                 <p className="text-[8px] font-mono text-neutral-400 mb-1 uppercase tracking-wider">
@@ -403,6 +405,7 @@ export default function TwitchSchedule({ twitchChannel, scheduledDaysText }: Twi
           className="absolute z-[2] pointer-events-none"
           style={{ left: SCREEN_WINDOW.left, top: SCREEN_WINDOW.top, width: SCREEN_WINDOW.width, height: SCREEN_WINDOW.height }}
         >
+          {isLiveActive && <TapForSound embedRef={embedRef} />}
           {!isLiveActive && (
             <div className="w-full h-full flex flex-col items-center justify-center text-center px-3">
               <p className="text-[10px] sm:text-xs font-mono text-neutral-400 mb-2 uppercase tracking-wider">

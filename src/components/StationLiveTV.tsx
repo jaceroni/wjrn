@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import tvFrame from "../assets/images/wjrn-twitch-live-stream-tv-1280x825.png";
 import { TWITCH_CHANNEL, useLiveStatus } from "../context/LiveStatusContext";
+import TapForSound from "./TapForSound";
 import { SHOW_WEEKDAY, formatCountdown, msUntilNextShow } from "../utils/showSchedule";
 
 // Measured by alpha-channel search against the native 1280x825 PNG. The *fully* transparent
@@ -43,6 +44,7 @@ export default function StationLiveTV({ stationId }: StationLiveTVProps) {
   const { liveStationId, reportChannelLive } = useLiveStatus();
   const isLive = liveStationId === stationId;
   const embedContainerRef = useRef<HTMLDivElement>(null);
+  const embedRef = useRef<any>(null);
   const [countdownText, setCountdownText] = useState("");
 
   // Countdown to THIS station's next show (not the next show across all stations).
@@ -77,6 +79,7 @@ export default function StationLiveTV({ stationId }: StationLiveTVProps) {
         autoplay: true,
         muted: true,
       });
+      embedRef.current = embed;
       embed.addEventListener(window.Twitch.Player.ONLINE, () => reportChannelLive(true));
       embed.addEventListener(window.Twitch.Player.OFFLINE, () => reportChannelLive(false));
     }
@@ -119,6 +122,7 @@ export default function StationLiveTV({ stationId }: StationLiveTVProps) {
         style={{ left: SCREEN_WINDOW.left, top: SCREEN_WINDOW.top, width: SCREEN_WINDOW.width, height: SCREEN_WINDOW.height }}
       >
         <div ref={embedContainerRef} className="w-full h-full" />
+        {isLive && <TapForSound embedRef={embedRef} />}
         {!isLive && (
           <div className="absolute inset-0 bg-[#080605] flex flex-col items-center justify-center text-center px-3">
             <p className="text-[10px] sm:text-xs md:text-sm font-mono text-neutral-400 mb-2 uppercase tracking-wider">

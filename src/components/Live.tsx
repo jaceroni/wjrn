@@ -8,12 +8,12 @@ const DESKTOP = "(min-width: 768px)";
 // "jacewon" logo on the TV is the way home. Framing it means coming and going never reloads the site, so
 // audio keeps playing. Phones get just the TV: the room would crop it.
 export default function Live() {
-  const { isMiniPlayerVisible, audioState, togglePlayback } = usePlayer();
+  const { isMiniPlayerVisible, audioState, togglePlayback, stopPlayback } = usePlayer();
   const frameRef = useRef<HTMLIFrameElement>(null);
   const tapeInRef = useRef(false);
   const pausedByTapeRef = useRef(false);
-  const playerRef = useRef({ audioState, togglePlayback });
-  playerRef.current = { audioState, togglePlayback };
+  const playerRef = useRef({ audioState, togglePlayback, stopPlayback });
+  playerRef.current = { audioState, togglePlayback, stopPlayback };
   const [isDesktop, setIsDesktop] = useState(() => window.matchMedia(DESKTOP).matches);
 
   useEffect(() => {
@@ -27,6 +27,7 @@ export default function Live() {
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== window.location.origin || e.data?.source !== "wjrn-live") return;
       if (e.data.type === "home") navigate("/");
+      if (e.data.type === "sound") playerRef.current.stopPlayback();
       if (e.data.type !== "tape") return;
       // The VCR tapes have their own sound: pause the radio while one is in, and bring it back on eject.
       const { audioState: state, togglePlayback: toggle } = playerRef.current;
